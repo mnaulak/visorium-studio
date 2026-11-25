@@ -1,0 +1,5 @@
+# Visorium Studio – alla sökmotorer och AI-crawlers får indexera hela sajten
+User-agent: *
+Allow: /
+
+Sitemap: https://visoriumstudio.se/sitemap.xml

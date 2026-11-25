@@ -2,8 +2,8 @@
 
 ## Vad det är
 Statisk webbplats (HTML/CSS/vanilla JS, ingen byggprocess, inga npm-paket).
-Serveras lokalt av `serve.py` på port 4173. Tre sidor: `index.html` (Företag/Privat
-på samma sida), `kundresa.html`, `integritetspolicy.html`.
+Serveras lokalt av `serve.py` på port 4173. Fyra sidor: `index.html` (Företag/Privat
+på samma sida), `reklamfilmer.html`, `kundresa.html`, `integritetspolicy.html`.
 
 ## Sidkarta
 ```
@@ -12,7 +12,8 @@ index.html ──┬─ mode-toggle (Företag / Privat, samma DOM, byter <sectio
              │  inga externa AI-anrop eller nycklar
              ├─ Offertformulär → Formspree (POST) → FormSubmit (bekräftelsemejl)
              └─ Boka möte → Calendly (laddas först vid klick, se script.js)
-kundresa.html ── fristående sida, länkar tillbaka till index.html (#kontakt, #paket)
+kundresa.html ── fristående sida, länkar tillbaka till index.html (#kontakt)
+reklamfilmer.html ── fristående filmsida (videor via GitHub Release "vidoes")
 integritetspolicy.html ── GDPR-information, länkas från formulär och cookie-banner
 ```
 
@@ -40,3 +41,14 @@ integritetspolicy.html ── GDPR-information, länkas från formulär och cook
 Statiska filer → kan läggas direkt på valfri statisk host (Netlify, Vercel, GitHub
 Pages, vanligt webbhotell). HTTPS/TLS-certifikat sköts då automatiskt av hosten —
 inget att hantera i koden.
+
+## SEO (2026-11-25)
+- Kanonisk domän: `https://visoriumstudio.se` (apex). `CNAME` styr GitHub Pages.
+- `robots.txt`, `sitemap.xml`, `llms.txt` i roten – uppdatera sitemap (`lastmod`) och
+  llms.txt när sidor läggs till/ändras väsentligt.
+- Varje sida har canonical, Open Graph/Twitter-taggar (`bilder/og-image.jpg`, 1200×630)
+  och JSON-LD (`@graph`: Organization, WebSite, WebPage + FAQPage/BreadcrumbList/VideoObject).
+- FAQPage-JSON-LD i index.html är genererad från de synliga FAQ-frågorna – ändras en
+  fråga/svar i HTML ska den ändras i JSON-LD också.
+- Google Analytics laddas inte förrän ett mät-ID finns i `consent.js` och besökaren
+  samtyckt till statistik.
