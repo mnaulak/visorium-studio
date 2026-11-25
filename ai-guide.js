@@ -1,4 +1,4 @@
-// ===== Visorium Studio — AI-guide (regelbaserad paketrekommendation) =====
+// ===== Visorium Studio — AI-guide (regelbaserad rekommendation) =====
 // Fristående widget. Ändrar inget i script.js – den läser/skriver bara i DOM:en
 // (kryssar rätt typ, fyller beskrivning, byter läge och skrollar till kontakt).
 (function () {
@@ -27,14 +27,14 @@
 
   var PKGS = {
     foretag: {
-      signature: { name: 'Signature', price: 'från 6 000 kr' },
-      essential: { name: 'Essential', price: 'från 9 000 kr' },
-      prestige:  { name: 'Prestige',  price: 'från 13 500 kr' }
+      signature: { name: 'Mindre uppdrag' },
+      essential: { name: 'Mellanstort uppdrag' },
+      prestige:  { name: 'Fullt produktionsuppdrag' }
     },
     privat: {
-      portratt: { name: 'Porträtt',        price: 'från 2 500 kr' },
-      familj:   { name: 'Familj & barn',   price: 'från 4 000 kr' },
-      brollop:  { name: 'Bröllop & event', price: 'timbaserat · pris per timme' }
+      portratt: { name: 'Porträttfotografering' },
+      familj:   { name: 'Familjefotografering' },
+      brollop:  { name: 'Bröllop & event' }
     }
   };
 
@@ -67,15 +67,15 @@
       if (small && key === 'essential') key = 'signature';
 
       reasons.push('Passar ' + cat.label.toLowerCase() + ' – rätt balans mellan foto och film för ändamålet.');
-      if (key === 'prestige') reasons.push('Fullt produktionspaket med flera videor och kampanjmaterial för alla kanaler.');
+      if (key === 'prestige') reasons.push('Full produktion med flera videor och kampanjmaterial för alla kanaler.');
       else if (key === 'essential') reasons.push('Mest innehåll för pengarna – populärast för kampanjer och löpande behov.');
       else reasons.push('Ett komplett startskott utan att överinvestera – enkelt att skala upp senare.');
     } else {
       var pbase = { portratt: 'portratt', familj: 'familj', gravid: 'familj', brollop: 'brollop', kalas: 'brollop', annat: 'portratt' };
       key = pbase[cat.id] || 'portratt';
 
-      reasons.push(cat.label + ' ingår i vårt ' + PKGS.privat[key].name + '-paket – handredigerade, högupplösta bilder.');
-      if (key === 'brollop') reasons.push('Timbaserat upplägg – ni betalar per timme och vi räknar fram en offert utifrån er dag. Förmöte ingår.');
+      reasons.push(cat.label + ' – handredigerade, högupplösta bilder.');
+      if (key === 'brollop') reasons.push('Vi räknar fram en offert utifrån er dag och era önskemål. Förmöte ingår.');
       else if (key === 'familj') reasons.push('Avslappnat tempo som funkar bra även med barn, privat galleri att dela med släkten.');
       else reasons.push('Personlig guidning under passet – perfekt för CV, LinkedIn och sociala medier.');
     }
@@ -186,18 +186,15 @@
       '<div class="aig-result-card">' +
         '<span class="aig-badge">Vår rekommendation</span>' +
         '<h3>' + esc(r.pkg.name) + '</h3>' +
-        '<p class="aig-price">' + esc(r.pkg.price) + '</p>' +
         '<ul class="aig-reasons">' + reasons + '</ul>' +
       '</div>' +
       '<div class="aig-result-actions">' +
         '<button type="button" class="aig-btn aig-btn-accent" data-apply>Ta med till offertförfrågan →</button>' +
-        '<button type="button" class="aig-btn aig-btn-ghost" data-seepkg>Se paketen</button>' +
       '</div>' +
       '<p class="aig-hint">Förslaget är en vägledning – vi skräddarsyr alltid efter dina exakta behov.</p>' +
       '<button type="button" class="aig-restart" data-restart>Börja om</button>' +
       '</div>';
     body.querySelector('[data-apply]').addEventListener('click', function () { applyToForm(); });
-    body.querySelector('[data-seepkg]').addEventListener('click', function () { gotoSection('paket'); });
     body.querySelector('[data-restart]').addEventListener('click', function () {
       state = { mode: null, cat: null, text: '', budget: '' }; renderStep1();
     });
