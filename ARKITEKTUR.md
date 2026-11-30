@@ -64,7 +64,7 @@ inget att hantera i koden.
   kompakt (2 rader) och glider undan vid scroll nedåt, tillbaka vid scroll uppåt.
 - `prefers-reduced-motion: reduce` stänger av all rörelse och smooth scroll.
 - Komplement (2026-11-30, idéer från motionsites.ai "AI Designer Portfolio", ombyggt
-  i egen stil): rullande bildrad i `.trust` (`bilder/strip/*.webp`), CTA-band
-  `.partner[data-trail]` före Kontakt med bildspår vid pekaren (bara mus), och
+  i egen stil): kundloggor som rullar automatiskt i `.trust` (`.logos`, byggs av experience.js §10; loggfiler i `bilder/kunder/`), CTA-band
+  `.partner[data-trail]` före Kontakt med bildspår vid pekaren (bara mus, bilder i `bilder/strip/`), och
   flytande `#dock` (logga = till toppen + CTA) som ersätter till-toppen-knappen.
   Dockans text styrs av `html[data-mode]` som sätts i `setMode()`.

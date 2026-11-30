@@ -314,4 +314,43 @@
       });
     });
   })();
+  /* ----------------------------------------------------------------
+   * 10. Kundloggor — rullar automatiskt i sidled. Raden fylls med kopior
+   *     tills den täcker skärmen, dubbleras sedan för en sömlös loop.
+   *     Jämn fart (~40 px/s). Reducerad rörelse: stilla, centrerad rad.
+   * ---------------------------------------------------------------- */
+  (function logoMarquee() {
+    Array.prototype.forEach.call(document.querySelectorAll('.logos'), function (box) {
+      var track = box.querySelector('.logos-track');
+      if (!track) return;
+      if (reduced) { box.classList.add('is-static'); return; }
+      var base = Array.prototype.slice.call(track.children);
+      function addSet() {
+        base.forEach(function (li) {
+          var c = li.cloneNode(true);
+          c.setAttribute('aria-hidden', 'true');
+          track.appendChild(c);
+        });
+      }
+      function build() {
+        // ta bort tidigare kopior och bygg om (t.ex. efter att loggbilder laddats)
+        while (track.children.length > base.length) track.removeChild(track.lastChild);
+        var need = Math.max(box.clientWidth, window.innerWidth) * 1.1, guard = 0;
+        while (track.scrollWidth < need && guard++ < 30) addSet();
+        var half = Array.prototype.slice.call(track.children);
+        half.forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.appendChild(c); });
+        track.style.setProperty('--logos-dur', Math.max(12, (track.scrollWidth / 2) / 40).toFixed(1) + 's');
+      }
+      // Bygg först när raden faktiskt syns (den dolda fliken har bredd 0).
+      var built = false;
+      function ensure() { if (box.offsetWidth > 0) { build(); built = true; } }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (en) { if (en[0].isIntersecting && !built) ensure(); }).observe(box);
+      } else { ensure(); }
+      Array.prototype.forEach.call(track.querySelectorAll('img'), function (im) {
+        if (!im.complete) im.addEventListener('load', function () { if (built) build(); }, { once: true });
+      });
+      var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { if (box.offsetWidth > 0) build(); }, 200); });
+    });
+  })();
 })();
