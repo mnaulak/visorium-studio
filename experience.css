@@ -1,95 +1,148 @@
 /* ===================================================================
    Visorium Studio — experience.css
-   Filmiska scroll-/interaktionslager (endast CSS, ingen JS krävs).
-   Laddas efter styles.css. Allt är progressiv förbättring – om en
-   webbläsare saknar stöd händer inget trasigt, bara mindre effekt.
-   Respekterar prefers-reduced-motion.
+   Rörelse- och interaktionslagret. Laddas efter styles.css.
+
+   Principer (v2, 2026-11):
+   • Bara transform + opacity animeras (GPU-vänligt, ingen layout-omräkning).
+   • Fysiska, dämpade kurvor: --ease-out (mjuk inbromsning) för det mesta,
+     --ease-spring (lätt fjädring) för små taktila ytor.
+   • Korta tider: 240 ms mikrointeraktioner, ~600 ms större reveals.
+   • Inget blinkar i loop. Allt är progressiv förbättring och
+     prefers-reduced-motion stänger av rörelsen helt.
    =================================================================== */
 
+:root{
+  --ease-out:cubic-bezier(.22,1,.36,1);      /* mjuk deceleration */
+  --ease-spring:cubic-bezier(.34,1.32,.64,1);/* lätt fjäderkänsla */
+  --d-micro:.24s;
+  --d-reveal:.62s;
+}
+
 /* ---- 1. Scroll-progressbar högst upp ----
-   Använder CSS scroll-timeline där det finns; annars visas ingen bar. */
+   Använder CSS scroll-timeline där det finns; annars JS-fallback (--scrollp). */
 html::before{
   content:"";position:fixed;top:0;left:0;height:3px;width:100%;z-index:300;
-  transform-origin:0 50%;transform:scaleX(var(--scrollp,0)); /* JS-fallback via experience.js */
+  transform-origin:0 50%;transform:scaleX(var(--scrollp,0));
   background:linear-gradient(90deg,var(--accent),var(--accent-2));
   box-shadow:0 0 10px rgba(45,142,255,.35);
 }
 @supports (animation-timeline: scroll()){
-  html::before{
-    animation:aura-progress linear;
-    animation-timeline:scroll(root);
-  }
+  html::before{animation:aura-progress linear;animation-timeline:scroll(root)}
 }
 @keyframes aura-progress{to{transform:scaleX(1)}}
 
-/* ---- 2. Filmisk scroll-reveal med mjuk blur ----
-   Bygger vidare på .reveal (styles.css sätter .in via IntersectionObserver). */
+/* ---- 2. Scroll-reveal: mjuk uppglidning, ingen blur ----
+   (Blur gjorde texten suddig under läsning och var tung för mobilens GPU.)
+   Stagger sätts per syskon i script.js och nollställs efter reveal. */
 .reveal{
-  filter:blur(10px);
-  transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease);
+  opacity:0;transform:translate3d(0,18px,0);
+  transition:opacity var(--d-reveal) var(--ease-out),transform var(--d-reveal) var(--ease-out);
 }
-.reveal.in{filter:blur(0)}
+.reveal.in{opacity:1;transform:none}
 
-/* ---- 3. Kort: mjuk 3D-lyft + glans-svep vid hover ---- */
-.card{will-change:transform}
-.card{transition:transform .35s var(--ease),border-color .3s,box-shadow .3s}
-.card:hover{transform:translateY(-6px) scale(1.012)}
-.card .card-icon{transition:transform .35s var(--ease),box-shadow .3s}
-.card:hover .card-icon{transform:translateY(-2px) scale(1.06);box-shadow:0 0 22px -6px rgba(45,142,255,.45)}
+/* ---- 3. Kort: taktil lyft + följsam 3D-tilt ----
+   Tilten (experience.js) sätter transform inline – den längre ease-out-
+   tiden ger ett mjukt "drag" efter pekaren istället för ryck. */
+.card,.work{transform-style:preserve-3d}
+.card{
+  transition:transform .5s var(--ease-out),opacity var(--d-reveal) var(--ease-out),
+    border-color .3s,box-shadow .35s var(--ease-out);
+}
+.card:hover{transform:translate3d(0,-4px,0);box-shadow:0 28px 60px -34px rgba(20,30,45,.38)}
+.card .card-icon{transition:transform var(--d-micro) var(--ease-spring),box-shadow .3s}
+.card:hover .card-icon{transform:translate3d(0,-2px,0) scale(1.05);box-shadow:0 0 22px -6px rgba(45,142,255,.4)}
 
-/* Glans-svep över knappar */
+/* Bilder i portfolio/galleri: lugn zoom vid hover */
+.work img{transition:transform .7s var(--ease-out)}
+.work:hover img{transform:scale(1.04)}
+
+/* ---- 4. Knappar: förutsägbar hover + tydlig "tryck" ---- */
+.btn{transition:transform var(--d-micro) var(--ease-out),background var(--d-micro),border-color var(--d-micro),box-shadow var(--d-micro) var(--ease-out),color var(--d-micro)}
+.btn:hover{transform:translate3d(0,-2px,0)}
+.btn:active{transform:scale(.97);transition-duration:.08s}
+/* Glans-svep över primärknappar */
 .btn-accent{position:relative;overflow:hidden}
 .btn-accent::after{
-  content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
-  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
-  transform:skewX(-18deg);transition:left .6s var(--ease);
+  content:"";position:absolute;top:0;left:0;width:40%;height:100%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);
+  transform:translate3d(-160%,0,0) skewX(-18deg);transition:transform .7s var(--ease-out);
 }
-.btn-accent:hover::after{left:130%}
+.btn-accent:hover::after{transform:translate3d(360%,0,0) skewX(-18deg)}
 
-/* ---- 4. Stat-siffror & eyebrow får en subtil glöd (levande UI) ---- */
-.stat-num{text-shadow:0 0 18px rgba(45,142,255,.2)}
-.eyebrow .dot{animation:aura-pulse 2.6s ease-in-out infinite}
-@keyframes aura-pulse{0%,100%{box-shadow:0 0 0 4px var(--accent-soft)}50%{box-shadow:0 0 0 7px rgba(255,255,255,.05)}}
+/* FAQ, filter, flikar: mjuka tillstånd */
+.faq-q,.port-filter,.chip{transition:background var(--d-micro),color var(--d-micro),border-color var(--d-micro),transform var(--d-micro) var(--ease-out)}
+.port-filter:active,.chip:active,.mode-toggle button:active{transform:scale(.96)}
 
-/* ---- 5. Process-steg tonar in i sekvens (vänster → höger) ---- */
-.steps .step{transition:transform .4s var(--ease),background .3s}
+/* ---- 5. Lugna detaljer (inget pulserar i loop) ---- */
+.stat-num{text-shadow:0 0 18px rgba(45,142,255,.18)}
+.eyebrow .dot{box-shadow:0 0 0 4px var(--accent-soft)}
+.steps .step{transition:background .3s,opacity var(--d-reveal) var(--ease-out),transform var(--d-reveal) var(--ease-out)}
 .steps .step:hover{background:rgba(255,255,255,.85)}
-.steps .step.reveal:nth-child(1){transition-delay:0ms}
-.steps .step.reveal:nth-child(2){transition-delay:140ms}
-.steps .step.reveal:nth-child(3){transition-delay:280ms}
-.steps .step.reveal:nth-child(4){transition-delay:420ms}
-.steps .step.reveal:nth-child(5){transition-delay:560ms}
 
-/* ---- 6. 3D-tilt med glans (styrs av experience.js) ----
-   Kortet lutar mot muspekaren; .tilt-glare är ljusglansen som följer den. */
-.card,.work{transform-style:preserve-3d}
+/* ---- 6. Tilt-glans (styrs av experience.js) ---- */
 .card .tilt-glare,.work .tilt-glare{
   position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
   background:radial-gradient(380px circle at var(--glare-x,50%) var(--glare-y,50%),
-    rgba(255,255,255,.22),transparent 62%);
-  opacity:0;transition:opacity .3s var(--ease);
+    rgba(255,255,255,.18),transparent 62%);
+  opacity:0;transition:opacity .35s var(--ease-out);
 }
 .card:hover .tilt-glare,.work:hover .tilt-glare{opacity:1}
 
 /* ---- 7. Magnetiska knappar (styrs av experience.js) ---- */
-.magnetic{translate:var(--mag-x,0) var(--mag-y,0);transition:translate .25s var(--ease)}
+.magnetic{translate:var(--mag-x,0) var(--mag-y,0);transition:translate .35s var(--ease-out),transform var(--d-micro) var(--ease-out),background var(--d-micro),box-shadow var(--d-micro)}
 
 /* ---- 8. Aurora-glöd som följer muspekaren (skapas av experience.js) ---- */
 .aura-cursor{
   position:fixed;top:0;left:0;z-index:1;pointer-events:none;
   width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;
-  background:radial-gradient(circle,
-    rgba(45,142,255,.07) 0%,rgba(15,168,201,.04) 40%,transparent 70%);
-  filter:blur(14px);opacity:0;transition:opacity .6s var(--ease);
+  background:radial-gradient(circle,rgba(45,142,255,.06) 0%,rgba(15,168,201,.035) 40%,transparent 70%);
+  filter:blur(14px);opacity:0;transition:opacity .6s var(--ease-out);
 }
 .aura-cursor.is-on{opacity:1}
 
-/* ---- 9. Reducerad rörelse: stäng av allt rörligt ---- */
+/* ---- 9. Navigering: aktiv sektion + smart header ---- */
+.nav a[data-nav]:not(.nav-cta){position:relative}
+.nav a[data-nav]:not(.nav-cta)::after{
+  content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;
+  background:var(--accent);transform:scaleX(0);transform-origin:50% 50%;
+  transition:transform .32s var(--ease-out);
+}
+.nav a.is-active:not(.nav-cta){color:var(--text)}
+.nav a.is-active:not(.nav-cta)::after{transform:scaleX(1)}
+.site-header{transition:transform .38s var(--ease-out),padding .3s var(--ease-out),background .3s,border-color .3s}
+.site-header.is-hidden{transform:translate3d(0,-110%,0)}
+@media(max-width:760px){.nav a[data-nav]:not(.nav-cta)::after{bottom:1px;left:4px;right:4px}}
+
+/* Byte Företag ⇄ Privat: mjuk övertoning istället för hårt hopp */
+.mode-view.view-enter{animation:view-in .42s var(--ease-out)}
+@keyframes view-in{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+
+/* ---- 10. Scroll-driven djup (endast webbläsare med view-/scroll-timeline) ----
+   Hero-innehållet glider lite långsammare och tonar ner när man scrollar
+   förbi – ger ett skönt "drag". Bilder landar mjukt (scale 1.06 → 1). */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline: view()){
+    .hero:not(.kr-hero) .hero-inner{
+      animation:hero-drift linear both;animation-timeline:scroll(root);animation-range:0 80vh;
+    }
+    .work img{
+      animation:img-settle linear both;animation-timeline:view();animation-range:entry 0% cover 35%;
+    }
+  }
+}
+@keyframes hero-drift{to{transform:translate3d(0,-56px,0);opacity:.35}}
+@keyframes img-settle{from{scale:1.06}to{scale:1}}
+
+/* ---- 11. Reducerad rörelse: lugnt och omedelbart ---- */
 @media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
   html::before{display:none}
-  .reveal{filter:none;transition:none}
-  .card,.btn-accent::after,.eyebrow .dot{transition:none;animation:none}
-  .card:hover{transform:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .card,.btn,.btn-accent::after,.work img{transition:none;animation:none}
+  .card:hover,.btn:hover,.btn:active,.work:hover img{transform:none}
   .tilt-glare,.aura-cursor{display:none}
   .magnetic{translate:none;transition:none}
+  .site-header{transition:none}
+  .mode-view.view-enter{animation:none}
+  .nav a[data-nav]::after{transition:none}
 }

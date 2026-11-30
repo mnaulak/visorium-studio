@@ -52,3 +52,14 @@ inget att hantera i koden.
   fråga/svar i HTML ska den ändras i JSON-LD också.
 - Google Analytics laddas inte förrän ett mät-ID finns i `consent.js` och besökaren
   samtyckt till statistik.
+
+## Rörelse & navigering (2026-11-30)
+- Rörelselagret ligger i `experience.css` / `experience.js` (tokens `--ease-out`,
+  `--ease-spring`, `--d-micro`, `--d-reveal`). Animera bara `transform`/`opacity`.
+- Reveal: opacity + 18px uppglidning (ingen blur). Stagger per syskon i `script.js`,
+  nollställs efter reveal så hover aldrig fördröjs.
+- Scroll-driven djup (hero-drift, bilder som landar) bara via CSS `animation-timeline`
+  – webbläsare utan stöd får ingen effekt, inget går sönder.
+- Menyn markerar aktiv sektion (`.is-active`). På mobil (≤760px) är headern
+  kompakt (2 rader) och glider undan vid scroll nedåt, tillbaka vid scroll uppåt.
+- `prefers-reduced-motion: reduce` stänger av all rörelse och smooth scroll.

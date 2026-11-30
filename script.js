@@ -130,6 +130,8 @@
   // ===================================================================
   //  LÄGE: Företag / Privat (visar rätt vy på samma sida)
   // ===================================================================
+  // Respektera 'reducerad rörelse': hoppa direkt istället för att glida.
+  var SCROLL_BEHAVIOR = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth';
   var views = $$('.mode-view');
   var modeButtons = $$('.mode-toggle [data-mode]');
 
@@ -150,8 +152,16 @@
     try { localStorage.setItem('visorium-mode', mode); } catch (e) {}
 
     var shown = $('.mode-view[data-view="' + mode + '"]');
-    if (shown && !opts.initial) revealAll(shown);   // säkerställ att den nyvisade vyn syns
-    if (!opts.initial && !opts.keepScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (shown && !opts.initial) {
+      revealAll(shown);   // säkerställ att den nyvisade vyn syns
+      // mjuk övertoning mellan Företag och Privat (CSS: .view-enter)
+      shown.classList.remove('view-enter'); void shown.offsetWidth; shown.classList.add('view-enter');
+      shown.addEventListener('animationend', function done(ev) {
+        if (ev.target !== shown) return;
+        shown.classList.remove('view-enter'); shown.removeEventListener('animationend', done);
+      });
+    }
+    if (!opts.initial && !opts.keepScroll) window.scrollTo({ top: 0, behavior: SCROLL_BEHAVIOR });
   }
 
   modeButtons.forEach(function (b) {
@@ -164,13 +174,17 @@
   var header = document.getElementById('header');
 
   function scrollToSection(key) {
-    if (!key || key === 'top') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    if (!key || key === 'top') { window.scrollTo({ top: 0, behavior: SCROLL_BEHAVIOR }); return; }
     var view = currentView();
     var target = $('[data-section="' + key + '"]', view);
-    if (!target) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-    var offset = (header ? header.offsetHeight : 0) + 10;
-    var y = target.getBoundingClientRect().top + window.scrollY - offset;
-    window.scrollTo({ top: y, behavior: 'smooth' });
+    if (!target) { window.scrollTo({ top: 0, behavior: SCROLL_BEHAVIOR }); return; }
+    // Landa så att sektionens rubrik hamnar strax under menyn (inte en
+    // halv skärm tom yta). Utan rubrik: sektionens överkant.
+    var anchor = $('.section-head', target) || target;
+    var gap = anchor === target ? 10 : 32;
+    var offset = (header ? header.offsetHeight : 0) + gap;
+    var y = anchor.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: y, behavior: SCROLL_BEHAVIOR });
   }
 
   // Alla länkar/knappar med data-nav (header, hero-knappar, kort, sidfot)
@@ -226,11 +240,22 @@
   if ('IntersectionObserver' in window) {
     io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        if (e.isIntersecting) {
+          var el = e.target;
+          el.classList.add('in'); io.unobserve(el);
+          setTimeout(function () { el.style.transitionDelay = ''; }, 1000);
+        }
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    $$('.reveal').forEach(function (el, i) {
-      el.style.transitionDelay = (i % 4) * 60 + 'ms';
+    // Stagger per syskon (kort i samma rutnät kommer i följd), max ~280 ms.
+    // Fördröjningen tas bort efter reveal så hover/klick aldrig känns sega.
+    $$('.reveal').forEach(function (el) {
+      var p = el.parentElement, idx = 0;
+      if (p) {
+        var sibs = Array.prototype.filter.call(p.children, function (c) { return c.classList.contains('reveal'); });
+        idx = Math.max(0, sibs.indexOf(el));
+      }
+      el.style.transitionDelay = Math.min(idx, 4) * 70 + 'ms';
       io.observe(el);
     });
   } else {
@@ -343,7 +368,7 @@
         d.classList.toggle('done', idx < i);
       });
       current = i;
-      form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      form.scrollIntoView({ behavior: SCROLL_BEHAVIOR, block: 'nearest' });
     }
 
     function setError(stepEl, msg) {

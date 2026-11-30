@@ -519,23 +519,28 @@ a.contact-card:hover{border-color:var(--accent);transform:translateX(3px)}
   .port-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:760px){
-  /* Hela menyn synlig på mobil: rad 1 = logga + Företag/Privat, rad 2 = alla länkar */
-  .site-header{padding-top:42px;padding-bottom:14px}
-  .header-inner{flex-wrap:wrap;row-gap:10px;justify-content:space-between}
+  /* Mobil: kompakt header – rad 1 = logga + Företag/Privat, rad 2 = alla
+     länkar på EN rad (inget dolt bakom hamburgare). Headern glider undan
+     när man scrollar nedåt och kommer tillbaka direkt vid scroll uppåt. */
+  .site-header,.site-header.scrolled{padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:8px}
+  .header-inner{flex-wrap:wrap;row-gap:8px;column-gap:10px;justify-content:space-between}
   .nav{
     order:3;width:100%;position:static;transform:none;
-    flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;
-    gap:8px 16px;padding:6px 0 2px;background:none;border:0;
+    flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;
+    gap:2px;padding:2px 0 2px;background:none;border:0;
+    overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
   }
-  .nav a{width:auto;padding:6px 2px;font-size:.95rem;border-bottom:0;white-space:nowrap}
-  .nav .nav-cta{margin-top:0;border-bottom:0;justify-content:center;padding:.45em 1em}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:0 0 auto;width:auto;padding:7px 2px;font-size:.86rem;border-bottom:0;white-space:nowrap}
+  .nav .nav-cta{margin-top:0;border-bottom:0;justify-content:center;padding:.5em .8em;font-size:.84rem}
   .menu-toggle{display:none}
-  /* kompaktare logga + väljare så headern inte tar för mycket plats */
-  .brand-word{font-size:1.28rem}
-  .brand-mark{width:26px;height:30px}
-  .mode-toggle{padding:4px}
-  .mode-toggle a,.mode-toggle button{padding:.42em .95em;font-size:.9rem}
-  .hero{padding:250px 0 64px}
+  .brand-word{font-size:1.12rem}
+  .brand-mark{width:22px;height:26px}
+  .mode-toggle{padding:3px;gap:3px}
+  .mode-toggle a,.mode-toggle button{padding:.42em .85em;font-size:.86rem}
+  .hero{padding:148px 0 60px}
+  .nav .nav-cta{box-shadow:none}
+  .hero-actions .btn{width:100%;justify-content:center}
   .hero-stats{gap:28px}
   .section{padding:70px 0}
   .chip-grid,.two-col{grid-template-columns:1fr}
@@ -543,6 +548,11 @@ a.contact-card:hover{border-color:var(--accent);transform:translateX(3px)}
   .footer-grid{grid-template-columns:1fr}
   .port-grid{grid-template-columns:1fr;grid-auto-rows:260px}
   .work.tall{grid-row:span 1}
+}
+@media(max-width:374px){
+  .nav a{font-size:.8rem}
+  .nav .nav-cta{font-size:.78rem;padding:.5em .65em}
+  .brand-sub{display:none}
 }
 
 @media(prefers-reduced-motion:reduce){

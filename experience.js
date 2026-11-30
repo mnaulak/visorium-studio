@@ -44,7 +44,7 @@
    * ---------------------------------------------------------------- */
   (function tiltCards() {
     if (reduced || !finePointer) return;
-    var MAX_TILT = 6; // grader – tydligt 3D men aldrig svajigt
+    var MAX_TILT = 4; // grader – följsamt 3D-djup utan att kännas svajigt
 
     function attach(el) {
       var glare = document.createElement('span');
@@ -217,6 +217,46 @@
       mx = e.clientX; my = e.clientY;
       glow.classList.add('is-on');
       if (!running) { running = true; requestAnimationFrame(frame); }
+    }, { passive: true });
+  })();
+  /* ----------------------------------------------------------------
+   * 6. Aktiv sektion i menyn — "var är jag?"
+   *    Länken för sektionen som ligger mitt i bild får .is-active
+   *    (understrykning som glider in). Bara den synliga vyn räknas.
+   * ---------------------------------------------------------------- */
+  (function activeNav() {
+    var links = Array.prototype.slice.call(document.querySelectorAll('#nav a[data-nav]:not(.nav-cta)'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    function setActive(key) {
+      links.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('data-nav') === key); });
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) setActive(en.target.getAttribute('data-section'));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-section]'), function (s) { io.observe(s); });
+  })();
+
+  /* ----------------------------------------------------------------
+   * 7. Smart header på mobil — glider undan vid scroll nedåt (mer yta
+   *    för innehållet) och kommer tillbaka direkt vid minsta scroll uppåt.
+   *    Alltid synlig högst upp och när något i headern har fokus.
+   * ---------------------------------------------------------------- */
+  (function smartHeader() {
+    var header = document.getElementById('header');
+    if (!header || !window.matchMedia) return;
+    var mq = window.matchMedia('(max-width: 760px)');
+    var lastY = window.scrollY, ticking = false;
+    function update() {
+      ticking = false;
+      var y = window.scrollY, dy = y - lastY;
+      if (!mq.matches || y < 140 || dy < -4) header.classList.remove('is-hidden');
+      else if (dy > 8 && !header.contains(document.activeElement)) header.classList.add('is-hidden');
+      if (Math.abs(dy) > 4) lastY = y;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
     }, { passive: true });
   })();
 })();
