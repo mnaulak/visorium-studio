@@ -162,9 +162,9 @@ html::before{
 .logos-track{display:flex;width:max-content;margin:0;padding:0;list-style:none;
   animation:logos-scroll var(--logos-dur,40s) linear infinite}
 .logo-item{flex:0 0 auto;display:flex;align-items:center;justify-content:center;height:78px;padding:0 48px}
-.logo-item img{display:block;width:auto;max-width:none;opacity:.88}
-/* Optisk balans: bred ordlogga lägre, rund badge högre */
-.logo-vetnio{height:32px}
+.logo-item img{display:block;width:auto;max-width:none}
+/* Optisk balans mellan platta (Vetnio), ordlogga (UKC) och rund badge (SLN) */
+.logo-vetnio{height:50px}
 .logo-ukc{height:64px}
 .logo-sln{height:70px}
 .logo-word{
@@ -174,7 +174,7 @@ html::before{
 @keyframes logos-scroll{to{transform:translate3d(-50%,0,0)}}
 @media(max-width:760px){
   .logo-item{height:60px;padding:0 26px}
-  .logo-vetnio{height:24px}
+  .logo-vetnio{height:40px}
   .logo-ukc{height:48px}
   .logo-sln{height:54px}
   .logo-word{font-size:1.05rem}
