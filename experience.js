@@ -142,12 +142,11 @@
    *     "Spiralen" följer med från topp till botten, konsekvent nyans.
    *     Ett ljust lager läggs över så sajten förblir ljus och läsbar.
    *     Hoppar över spardata-läge och reducerad rörelse (där räcker den
-   *     stillsamma varma bas-gradienten). Desktop/tablet – på små
-   *     telefoner hålls basen stilla för prestanda/datasparande.
+   *     stillsamma varma bas-gradienten). Körs på alla skärmstorlekar,
+   *     även mobil (iOS/Android spelar ljudlösa inline-videor automatiskt).
    * ---------------------------------------------------------------- */
   (function siteBackground() {
     if (reduced) return;
-    if (window.innerWidth < 768) return;
     var conn = navigator.connection;
     if (conn && conn.saveData) return;
     if (document.querySelector('.site-bgfx')) return;
@@ -156,8 +155,8 @@
     wrap.className = 'site-bgfx';
     wrap.setAttribute('aria-hidden', 'true');
     var v = document.createElement('video');
-    v.autoplay = true; v.loop = true; v.muted = true; v.playsInline = true;
-    v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    v.autoplay = true; v.loop = true; v.muted = true; v.playsInline = true; v.preload = 'auto';
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
     // Dekorativ bakgrund: inga kontroller, ingen Picture-in-Picture, ingen
     // cast/skip-knapp – de svarta symbolerna ska aldrig dyka upp.
     v.controls = false;
@@ -173,8 +172,20 @@
     wrap.appendChild(v);
     wrap.appendChild(veil);
     document.body.insertBefore(wrap, document.body.firstChild);
-    v.addEventListener('canplay', function () { v.classList.add('is-on'); });
-    v.play().catch(function () { /* autoplay-block: varma basen racker */ });
+    // Tona in först när videon faktiskt SPELAR – annars kan iOS (t.ex. i
+    // energisparläge, där autoplay blockeras) visa en stillbild med play-ikon.
+    v.addEventListener('playing', function () { v.classList.add('is-on'); });
+    function tryPlay() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    tryPlay();
+    // Om autoplay blockerades (energisparläge m.m.): starta vid första
+    // beröring/klick/scroll – då tillåter mobilwebbläsarna uppspelning.
+    function kick() {
+      if (v.paused) tryPlay();
+      ['touchstart', 'pointerdown', 'scroll'].forEach(function (ev) { window.removeEventListener(ev, kick); });
+    }
+    ['touchstart', 'pointerdown', 'scroll'].forEach(function (ev) { window.addEventListener(ev, kick, { passive: true }); });
+    // Fortsätt spela när man kommer tillbaka till fliken/appen.
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && v.paused) tryPlay(); });
   })();
 
   /* ----------------------------------------------------------------

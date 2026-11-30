@@ -204,6 +204,9 @@ body{background:transparent}
   pointer-events:none;
 }
 .site-bgfx video.is-on{opacity:.66}
+/* Mobil: fyll den STORA viewporten så ingen beige kant syns när
+   adressfältet döljs/visas vid scroll (iOS Safari/Chrome). */
+@supports(height:100lvh){.site-bgfx{bottom:auto;height:100lvh}}
 /* Dölj alla inbyggda video-kontroller/overlays (PiP-, cast-, spola-knappar) */
 .site-bgfx video::-webkit-media-controls,
 .site-bgfx video::-webkit-media-controls-enclosure,
