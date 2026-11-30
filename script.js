@@ -144,6 +144,7 @@
   function setMode(mode, opts) {
     opts = opts || {};
     views.forEach(function (v) { v.hidden = v.getAttribute('data-view') !== mode; });
+    document.documentElement.setAttribute('data-mode', mode); // används av CSS (t.ex. dockans text)
     modeButtons.forEach(function (b) {
       var on = b.getAttribute('data-mode') === mode;
       b.classList.toggle('active', on);

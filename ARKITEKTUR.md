@@ -63,3 +63,8 @@ inget att hantera i koden.
 - Menyn markerar aktiv sektion (`.is-active`). På mobil (≤760px) är headern
   kompakt (2 rader) och glider undan vid scroll nedåt, tillbaka vid scroll uppåt.
 - `prefers-reduced-motion: reduce` stänger av all rörelse och smooth scroll.
+- Komplement (2026-11-30, idéer från motionsites.ai "AI Designer Portfolio", ombyggt
+  i egen stil): rullande bildrad i `.trust` (`bilder/strip/*.webp`), CTA-band
+  `.partner[data-trail]` före Kontakt med bildspår vid pekaren (bara mus), och
+  flytande `#dock` (logga = till toppen + CTA) som ersätter till-toppen-knappen.
+  Dockans text styrs av `html[data-mode]` som sätts i `setMode()`.
