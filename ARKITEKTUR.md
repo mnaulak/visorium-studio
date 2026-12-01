@@ -68,3 +68,7 @@ inget att hantera i koden.
   `.partner[data-trail]` före Kontakt med bildspår vid pekaren (bara mus, bilder i `bilder/strip/`), och
   flytande `#dock` (logga = till toppen + CTA) som ersätter till-toppen-knappen.
   Dockans text styrs av `html[data-mode]` som sätts i `setMode()`.
+- Bakgrundsvideo (2026-12-01): egen, i `bilder/bakgrund/` – `bg-720.mp4` (1,1 MB, dator),
+  `bg-480.mp4` (0,2 MB, mobil/långsam uppkoppling), båda H.264 utan ljud med faststart,
+  samt `poster.jpg` (första bildrutan) som visas direkt och preloadas i <head>.
+  Original (16,5 MB) finns som Release-asset under taggen `vidoes`.

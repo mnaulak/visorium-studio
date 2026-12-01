@@ -5,18 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <!-- Säkerhet: begränsar var resurser får laddas/anslutas. Typsnitt är självhostade (inga anrop till Google
      innan samtycke); Calendly laddas först vid klick på en boknings-knapp, se script.js -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https:; media-src 'self' https://d8j0ntlcm91z4.cloudfront.net https://github.com https://*.githubusercontent.com; font-src 'self'; style-src 'self' 'unsafe-inline' https://assets.calendly.com; script-src 'self' 'unsafe-inline' https://assets.calendly.com; frame-src https://calendly.com https://*.calendly.com; connect-src 'self' https://formspree.io https://formsubmit.co https://calendly.com https://*.calendly.com; form-action 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https:; media-src 'self' https://github.com https://*.githubusercontent.com; font-src 'self'; style-src 'self' 'unsafe-inline' https://assets.calendly.com; script-src 'self' 'unsafe-inline' https://assets.calendly.com; frame-src https://calendly.com https://*.calendly.com; connect-src 'self' https://formspree.io https://formsubmit.co https://calendly.com https://*.calendly.com; form-action 'self'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<!-- Bakgrundsvideon: öppna anslutningen direkt så den börjar laddas snabbare -->
-<link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" crossorigin />
-<link rel="dns-prefetch" href="https://d8j0ntlcm91z4.cloudfront.net" />
+<!-- Bakgrundens stillbild hämtas direkt så den syns från första sekunden -->
+<link rel="preload" as="image" href="bilder/bakgrund/poster.jpg" />
 <meta name="theme-color" content="#ECEFF3" />
 <title>Visorium Studio – Foto &amp; film för företag och privat | Stockholm &amp; Gävleborg</title>
 <meta name="description" content="Foto- och filmproduktion i Stockholm &amp; Gävleborg: reklamfilm, företagsfilm, event och porträtt för företag – porträtt, familj och bröllop för privat." />
 <link rel="stylesheet" href="fonts.css" />
 <link rel="stylesheet" href="styles.css?v=3" />
 <link rel="stylesheet" href="experience.css?v=13" />
-<link rel="stylesheet" href="aura.css?v=26" />
+<link rel="stylesheet" href="aura.css?v=27" />
 <link rel="stylesheet" href="ai-guide.css?v=4" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
@@ -1087,7 +1086,7 @@
 
 <script src="script.js?v=3"></script>
 <script src="ai-guide.js?v=4"></script>
-<script src="experience.js?v=9"></script>
+<script src="experience.js?v=10"></script>
 <script src="consent.js?v=3"></script>
 </body>
 </html>

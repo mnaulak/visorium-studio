@@ -146,14 +146,33 @@
    *     även mobil (iOS/Android spelar ljudlösa inline-videor automatiskt).
    * ---------------------------------------------------------------- */
   (function siteBackground() {
-    if (reduced) return;
-    var conn = navigator.connection;
-    if (conn && conn.saveData) return;
     if (document.querySelector('.site-bgfx')) return;
-    var SRC = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_064122_c4750c0e-7476-4b44-94a2-a85a65c63bf2.mp4';
+    var conn = navigator.connection;
+    // Egen, lätt video (faststart = börjar spela direkt): 1,1 MB / 0,2 MB på mobil.
+    var small = (window.matchMedia && window.matchMedia('(max-width: 760px)').matches) ||
+                (conn && /(^|-)2g$/.test(conn.effectiveType || ''));
+    var SRC = small ? 'bilder/bakgrund/bg-480.mp4' : 'bilder/bakgrund/bg-720.mp4';
     var wrap = document.createElement('div');
     wrap.className = 'site-bgfx';
     wrap.setAttribute('aria-hidden', 'true');
+    // Stillbild (videons första bildruta) syns direkt – videon tonar sedan
+    // in ovanpå när den spelar, så bakgrunden finns där från första sekunden.
+    // Stillbild + video ligger i ett gemensamt lager med samma genomskinlighet,
+    // så övertoningen är sömlös och slutresultatet identiskt med bara video.
+    var media = document.createElement('div');
+    media.className = 'site-bgfx-media';
+    var still = document.createElement('div');
+    still.className = 'site-bgfx-poster';
+    media.appendChild(still);
+    wrap.appendChild(media);
+    // Reducerad rörelse eller spardata: bara stillbilden, ingen video.
+    if (reduced || (conn && conn.saveData)) {
+      var veil0 = document.createElement('div');
+      veil0.className = 'site-bgfx-veil';
+      wrap.appendChild(veil0);
+      document.body.insertBefore(wrap, document.body.firstChild);
+      return;
+    }
     var v = document.createElement('video');
     v.autoplay = true; v.loop = true; v.muted = true; v.playsInline = true; v.preload = 'auto';
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
@@ -169,7 +188,7 @@
     v.src = SRC;
     var veil = document.createElement('div');
     veil.className = 'site-bgfx-veil';
-    wrap.appendChild(v);
+    media.appendChild(v);
     wrap.appendChild(veil);
     document.body.insertBefore(wrap, document.body.firstChild);
     // Tona in först när videon faktiskt SPELAR – annars kan iOS (t.ex. i
