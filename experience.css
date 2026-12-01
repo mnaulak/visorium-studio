@@ -244,3 +244,7 @@ html:not([data-mode="privat"]) .dock .for-privat{display:none}
 
 /* Filmkortens beskrivning ligger på mörk bild – ljus text för läsbarhet */
 .work .work-sub{color:rgba(255,255,255,.86)}
+
+/* Utvald film (senaste) i full bredd överst i filmrutnätet */
+.port-grid.films .work-featured{grid-column:1 / -1}
+.port-grid.films .work-featured .work-title{font-size:clamp(1.05rem,2vw,1.35rem)}
