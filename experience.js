@@ -280,7 +280,7 @@
   })();
   /* ----------------------------------------------------------------
    * 8. Flytande dock — visas när hero passerats, döljs när kontakt-
-   *    sektionen, CTA-bandet eller sidfoten syns (då finns CTA:n redan i bild).
+   *    sektionen eller sidfoten syns (då finns CTA:n redan i bild).
    * ---------------------------------------------------------------- */
   (function floatingDock() {
     var dock = document.getElementById('dock');
@@ -298,7 +298,7 @@
         });
         blockers = seen.size; update();
       }, { rootMargin: '0px 0px -15% 0px' });
-      Array.prototype.forEach.call(document.querySelectorAll('[data-section="kontakt"], .partner, .site-footer'), function (el) { io.observe(el); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-section="kontakt"], .site-footer'), function (el) { io.observe(el); });
     }
     window.addEventListener('scroll', function () {
       if (!ticking) { ticking = true; requestAnimationFrame(update); }
@@ -307,16 +307,18 @@
   })();
 
   /* ----------------------------------------------------------------
-   * 9. Bildspår i CTA-bandet — små bilder dyker upp vid pekaren, lutar
-   *    slumpvis ±10° och tonar ut på 1 s. Bara mus/styrplatta.
+   * 9. Bildspår i heron (Företag + Privat) — små bilder dyker upp vid
+   *    pekaren, lutar slumpvis ±10° och tonar ut på 1 s. Gäller bara inom
+   *    hero-sektionen (gränsen = nästa sektion). Bara mus/styrplatta.
    * ---------------------------------------------------------------- */
   (function imageTrail() {
     if (reduced || !finePointer) return;
-    Array.prototype.forEach.call(document.querySelectorAll('.partner[data-trail]'), function (box) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-trail]'), function (box) {
       var srcs = box.getAttribute('data-trail').split(',').map(function (n) { return 'bilder/strip/' + n.trim() + '.webp'; });
       var i = 0, last = 0, lx = -999, ly = -999, live = 0, warmed = false;
       function warm() { if (warmed) return; warmed = true; srcs.forEach(function (s) { var im = new Image(); im.src = s; }); }
-      box.addEventListener('pointerenter', warm);
+      box.addEventListener('pointerenter', function () { warm(); document.body.classList.add('trail-active'); });
+      box.addEventListener('pointerleave', function () { document.body.classList.remove('trail-active'); });
       box.addEventListener('pointermove', function (e) {
         var now = performance.now();
         var r = box.getBoundingClientRect();
