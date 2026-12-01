@@ -241,3 +241,6 @@ html:not([data-mode="privat"]) .dock .for-privat{display:none}
   .bts .work-title{font-size:.82rem;line-height:1.25}
   .bts .work-tag{font-size:.58rem;padding:.25em .6em}
 }
+
+/* Filmkortens beskrivning ligger på mörk bild – ljus text för läsbarhet */
+.work .work-sub{color:rgba(255,255,255,.86)}
