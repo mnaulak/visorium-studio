@@ -88,18 +88,6 @@ html::before{
 }
 .card:hover .tilt-glare,.work:hover .tilt-glare{opacity:1}
 
-/* ---- 7. Magnetiska knappar (styrs av experience.js) ---- */
-.magnetic{translate:var(--mag-x,0) var(--mag-y,0);transition:translate .35s var(--ease-out),transform var(--d-micro) var(--ease-out),background var(--d-micro),box-shadow var(--d-micro)}
-
-/* ---- 8. Aurora-glöd som följer muspekaren (skapas av experience.js) ---- */
-.aura-cursor{
-  position:fixed;top:0;left:0;z-index:1;pointer-events:none;
-  width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;
-  background:radial-gradient(circle,rgba(45,142,255,.06) 0%,rgba(15,168,201,.035) 40%,transparent 70%);
-  filter:blur(14px);opacity:0;transition:opacity .6s var(--ease-out);
-}
-.aura-cursor.is-on{opacity:1}
-
 /* ---- 9. Navigering: aktiv sektion + smart header ---- */
 .nav a[data-nav]:not(.nav-cta){position:relative}
 .nav a[data-nav]:not(.nav-cta)::after{
@@ -140,8 +128,7 @@ html::before{
   .reveal{opacity:1;transform:none;transition:none}
   .card,.btn,.btn-accent::after,.work img{transition:none;animation:none}
   .card:hover,.btn:hover,.btn:active,.work:hover img{transform:none}
-  .tilt-glare,.aura-cursor{display:none}
-  .magnetic{translate:none;transition:none}
+  .tilt-glare{display:none}
   .site-header{transition:none}
   .mode-view.view-enter{animation:none}
   .nav a[data-nav]::after{transition:none}
@@ -192,8 +179,6 @@ html::before{
   translate:-50% -50%;box-shadow:0 18px 40px -18px rgba(20,30,45,.55);
   animation:trail-pop 1s var(--ease-out) forwards;
 }
-/* Bara en pekareffekt åt gången: aurora-glöden tonas ned i bildspårszonen */
-body.trail-active .aura-cursor{opacity:0}
 @keyframes trail-pop{
   0%{opacity:0;transform:rotate(var(--r,0deg)) scale(.6)}
   15%{opacity:1;transform:rotate(var(--r,0deg)) scale(1)}
@@ -227,4 +212,32 @@ html:not([data-mode="privat"]) .dock .for-privat{display:none}
   .logos-track{animation:none}
   .trail-img{display:none}
   .dock{transition:none}
+}
+
+/* 12d. Bakom kulisserna (Företag-portfolio) – samma masonry som galleriet */
+.bts{margin-top:56px}
+.bts-title{font-size:clamp(1.3rem,2.4vw,1.6rem);margin:0 0 6px}
+.bts-sub{color:var(--muted);margin:0 0 20px;max-width:560px}
+/* Fast, balanserad layout (inga tomma ytor): stående eventbilder på sidorna,
+   tre liggande i mitten. Ordning i HTML: gimbal, ljus, london, streetlifting, kamera. */
+.bts .port-grid.bts-grid{
+  display:grid;columns:auto;gap:16px;
+  grid-template-columns:1fr 1.35fr 1fr;grid-template-rows:repeat(3,196px);
+  grid-template-areas:"a b e" "a c e" "a d e";
+}
+.bts .port-grid.bts-grid .work{margin:0;height:100%;width:auto}
+.bts .port-grid.bts-grid .work img{height:100%;width:100%;object-fit:cover}
+.bts-grid .work:nth-child(1){grid-area:a}
+.bts-grid .work:nth-child(2){grid-area:b}
+.bts-grid .work:nth-child(3){grid-area:c}
+.bts-grid .work:nth-child(4){grid-area:e}
+.bts-grid .work:nth-child(5){grid-area:d}
+@media(max-width:760px){
+  .bts .port-grid.bts-grid{
+    grid-template-columns:1fr 1fr;grid-template-rows:150px 150px 130px 200px;gap:10px;
+    grid-template-areas:"a e" "a e" "b c" "d d";
+  }
+  .bts .work-cap{padding:10px 12px}
+  .bts .work-title{font-size:.82rem;line-height:1.25}
+  .bts .work-tag{font-size:.58rem;padding:.25em .6em}
 }

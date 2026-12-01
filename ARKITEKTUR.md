@@ -72,3 +72,6 @@ inget att hantera i koden.
   `bg-480.mp4` (0,2 MB, mobil/långsam uppkoppling), båda H.264 utan ljud med faststart,
   samt `poster.jpg` (första bildrutan) som visas direkt och preloadas i <head>.
   Original (16,5 MB) finns som Release-asset under taggen `vidoes`.
+- 2026-12-01: Aurora-glöd och magnetiska knappar borttagna (för många pekareffekter).
+  "Bakom kulisserna" i Företag-portfolion (`.bts`, bilder i `bilder/bts/`, fast
+  grid-layout), samma bilder används i Företag-herons bildspår (`bilder/strip/bts-*.webp`).

@@ -6,9 +6,7 @@
                               (Safari/Firefox); uppdaterar --scrollp på <html>.
      2. 3D-tilt + glans     — alla kort lutar mot muspekaren med en ljusglans
                               som följer pekaren (insane 3D interactions).
-     3. Magnetiska knappar  — primära knappar dras mjukt mot pekaren.
      4. Count-up-siffror    — statistik som "10+" räknas upp när den syns.
-     5. Aurora-glöd         — ett mjukt ljus som följer muspekaren över sidan.
 
    Allt är progressiv förbättring: pekskärmar och prefers-reduced-motion
    får en lugn, statisk upplevelse utan att något går sönder.
@@ -70,29 +68,6 @@
 
     var els = document.querySelectorAll('.card, .work');
     Array.prototype.forEach.call(els, attach);
-  })();
-
-  /* ----------------------------------------------------------------
-   * 3. Magnetiska knappar — primära CTA:er dras mjukt mot pekaren.
-   * ---------------------------------------------------------------- */
-  (function magneticButtons() {
-    if (reduced || !finePointer) return;
-    var STRENGTH = 5; // px max-förflyttning – subtil men levande
-
-    Array.prototype.forEach.call(document.querySelectorAll('.btn-accent, .to-top, .aig-launch'), function (el) {
-      el.classList.add('magnetic');
-      el.addEventListener('mousemove', function (e) {
-        var r = el.getBoundingClientRect();
-        var dx = (e.clientX - r.left - r.width / 2) / (r.width / 2);
-        var dy = (e.clientY - r.top - r.height / 2) / (r.height / 2);
-        el.style.setProperty('--mag-x', (dx * STRENGTH).toFixed(1) + 'px');
-        el.style.setProperty('--mag-y', (dy * STRENGTH).toFixed(1) + 'px');
-      });
-      el.addEventListener('mouseleave', function () {
-        el.style.setProperty('--mag-x', '0px');
-        el.style.setProperty('--mag-y', '0px');
-      });
-    });
   })();
 
   /* ----------------------------------------------------------------
@@ -208,37 +183,6 @@
   })();
 
   /* ----------------------------------------------------------------
-   * 5. Aurora-glöd som följer muspekaren över hela sidan.
-   *    Mjuk lerp så ljuset "flyter" efter istället för att rycka.
-   * ---------------------------------------------------------------- */
-  (function auroraCursor() {
-    if (reduced || !finePointer) return;
-    var glow = document.createElement('div');
-    glow.className = 'aura-cursor';
-    glow.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(glow);
-
-    var mx = window.innerWidth / 2, my = window.innerHeight / 3;
-    var gx = mx, gy = my;
-    var running = false;
-
-    function frame() {
-      gx += (mx - gx) * 0.08;
-      gy += (my - gy) * 0.08;
-      glow.style.transform = 'translate(' + gx.toFixed(1) + 'px,' + gy.toFixed(1) + 'px)';
-      if (Math.abs(mx - gx) + Math.abs(my - gy) > 0.5) {
-        requestAnimationFrame(frame);
-      } else {
-        running = false;
-      }
-    }
-    window.addEventListener('mousemove', function (e) {
-      mx = e.clientX; my = e.clientY;
-      glow.classList.add('is-on');
-      if (!running) { running = true; requestAnimationFrame(frame); }
-    }, { passive: true });
-  })();
-  /* ----------------------------------------------------------------
    * 6. Aktiv sektion i menyn — "var är jag?"
    *    Länken för sektionen som ligger mitt i bild får .is-active
    *    (understrykning som glider in). Bara den synliga vyn räknas.
@@ -317,8 +261,7 @@
       var srcs = box.getAttribute('data-trail').split(',').map(function (n) { return 'bilder/strip/' + n.trim() + '.webp'; });
       var i = 0, last = 0, lx = -999, ly = -999, live = 0, warmed = false;
       function warm() { if (warmed) return; warmed = true; srcs.forEach(function (s) { var im = new Image(); im.src = s; }); }
-      box.addEventListener('pointerenter', function () { warm(); document.body.classList.add('trail-active'); });
-      box.addEventListener('pointerleave', function () { document.body.classList.remove('trail-active'); });
+      box.addEventListener('pointerenter', warm);
       box.addEventListener('pointermove', function (e) {
         var now = performance.now();
         var r = box.getBoundingClientRect();
