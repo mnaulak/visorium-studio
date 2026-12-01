@@ -8,8 +8,6 @@ på samma sida), `reklamfilmer.html`, `kundresa.html`, `integritetspolicy.html`.
 ## Sidkarta
 ```
 index.html ──┬─ mode-toggle (Företag / Privat, samma DOM, byter <section data-view>)
-             ├─ AI-guide (ai-guide.js) – regelbaserad, körs helt i webbläsaren,
-             │  inga externa AI-anrop eller nycklar
              ├─ Offertformulär → Formspree (POST) → FormSubmit (bekräftelsemejl)
              └─ Boka möte → Calendly (laddas först vid klick, se script.js)
 kundresa.html ── fristående sida, länkar tillbaka till index.html (#kontakt)

@@ -16,7 +16,6 @@
 <link rel="stylesheet" href="styles.css?v=3" />
 <link rel="stylesheet" href="experience.css?v=18" />
 <link rel="stylesheet" href="aura.css?v=27" />
-<link rel="stylesheet" href="ai-guide.css?v=4" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png" />
@@ -1066,30 +1065,7 @@
   </figure>
 </div>
 
-<!-- ===== AI-guide: guidande paketväljare (företag/privat → kategori → projekt → förslag) ===== -->
-<button class="aig-launch" id="aigLaunch" type="button" aria-haspopup="dialog" aria-controls="aiGuide">
-  <span class="aig-pulse" aria-hidden="true"></span>
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4"/><path d="M5 8h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/><path d="M9 17h6"/></svg>
-  <span class="aig-label-long">Visorium AI</span>
-</button>
-
-<div class="aig-modal" id="aiGuide" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="aigTitle">
-  <div class="aig-panel">
-    <button class="aig-close" type="button" aria-label="Stäng">&times;</button>
-    <div class="aig-head">
-      <span class="aig-eyebrow"><span class="dot"></span> Visorium-guiden</span>
-      <h2 id="aigTitle">Låt oss hitta rätt upplägg för dig</h2>
-      <p class="aig-sub">Svara på tre snabba frågor så föreslår vi ett upplägg som passar bäst – helt utan förpliktelser.</p>
-    </div>
-    <div class="aig-progress" aria-hidden="true">
-      <span class="aig-dot active"></span><span class="aig-dot"></span><span class="aig-dot"></span>
-    </div>
-    <div class="aig-body"></div>
-  </div>
-</div>
-
 <script src="script.js?v=3"></script>
-<script src="ai-guide.js?v=4"></script>
 <script src="experience.js?v=12"></script>
 <script src="consent.js?v=3"></script>
 </body>
