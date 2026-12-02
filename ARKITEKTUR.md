@@ -73,3 +73,6 @@ inget att hantera i koden.
 - 2026-12-01: Aurora-glöd och magnetiska knappar borttagna (för många pekareffekter).
   "Bakom kulisserna" i Företag-portfolion (`.bts`, bilder i `bilder/bts/`, fast
   grid-layout), samma bilder används i Företag-herons bildspår (`bilder/strip/bts-*.webp`).
+- 2026-12-02: Alla filmer ligger nu i `bilder/film/` (egen domän, rätt MIME-typ, faststart).
+  GitHub Release-länkar fungerade inte på mobil (servas som `application/octet-stream`
+  + `Content-Disposition: attachment` via omdirigering). Originalen finns kvar i Release `vidoes`.
