@@ -74,9 +74,22 @@ button{font:inherit}
 .site-header.scrolled,.site-header.solid{background:var(--white);color:var(--black);border-bottom-color:var(--line)}
 .site-header.is-hidden{transform:translateY(-100%)}
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
-.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-weight:500;font-size:13px;letter-spacing:.22em;text-transform:uppercase}
-.brand svg{width:22px;height:18px;flex:0 0 auto}
-.brand svg polygon{fill:currentColor}
+/* Logotyp: stora V:et + "isorium STUDIO" i varumärkets blå (som tidigare sajt) */
+:root{--brand-blue:#2D8EFF}
+.hdr-left{display:flex;align-items:center;gap:clamp(16px,2.6vw,36px)}
+.brand{display:inline-flex;align-items:center;gap:0;text-decoration:none;color:var(--brand-blue);white-space:nowrap}
+.brand svg{width:30px;height:34px;flex:0 0 auto;margin-right:1px}
+.brand svg polygon{fill:var(--brand-blue)}
+.brand-word{font-family:"Space Grotesk",var(--font);font-weight:700;font-size:1.5rem;letter-spacing:.01em;line-height:1}
+.brand-sub{font-family:"Space Grotesk",var(--font);font-weight:600;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;margin-left:.5em;line-height:1}
+
+/* Företag | Privat – tydlig växel direkt i sidhuvudet */
+.seg{display:inline-flex;border:1px solid currentColor;border-radius:2px;overflow:hidden;font-size:13px;letter-spacing:.02em}
+.seg a{padding:9px 16px;text-decoration:none;opacity:.8;transition:background .35s var(--ease),color .35s var(--ease),opacity .35s}
+.seg a + a{border-left:1px solid currentColor}
+.seg a:hover{opacity:1}
+.seg a.is-on{opacity:1;background:var(--white);color:var(--black)}
+.site-header.scrolled .seg a.is-on,.site-header.solid .seg a.is-on{background:var(--black);color:var(--white)}
 .nav{display:flex;align-items:center;gap:32px;font-size:14px}
 .nav a{text-decoration:none;opacity:.8;transition:opacity .3s}
 .nav a:hover,.nav a.is-active{opacity:1}
@@ -175,6 +188,7 @@ button{font:inherit}
 /* ---------- Process ---------- */
 .steps{display:grid;grid-template-columns:repeat(5,1fr);margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .step{padding:26px 24px 0 0}
+.steps.steps-4{grid-template-columns:repeat(4,1fr)}
 .step-num{display:block;color:var(--grey);font-size:13px;margin-bottom:28px}
 .step h3{font-size:clamp(19px,1.6vw,22px);margin-bottom:8px;letter-spacing:-.01em}
 .step p{color:var(--grey);font-size:15px;line-height:1.45}
@@ -306,12 +320,17 @@ html body .vc-sw input:checked + .vc-track:before{background:var(--black)}
   .svc-row{grid-template-columns:48px 1fr 200px}
   .svc-row p{grid-column:2 / 3;grid-row:2}
   .svc-img{grid-column:3;grid-row:1 / span 2}
-  .steps{grid-template-columns:repeat(3,1fr);row-gap:34px}
+  .steps,.steps.steps-4{grid-template-columns:repeat(3,1fr);row-gap:34px}
   .bts-row{grid-template-columns:repeat(3,1fr)}
   .bts-row .work:nth-child(n+4){display:none}
 }
 @media(max-width:860px){
   .hdr{height:64px}
+  .brand svg{width:24px;height:27px}
+  .brand-word{font-size:1.2rem}
+  .brand-sub{font-size:.68rem;margin-left:.4em}
+  .seg{font-size:12px}
+  .seg a{padding:8px 11px}
   .menu-toggle{display:inline-block}
   .nav{position:fixed;inset:0;z-index:-1;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;
     padding:96px var(--pad) 40px;background:var(--black);color:var(--white);
@@ -333,7 +352,7 @@ html body .vc-sw input:checked + .vc-track:before{background:var(--black)}
   .svc-img{grid-column:1 / -1;grid-row:auto}
   .about,.faq-wrap,.contact-grid{grid-template-columns:1fr}
   .about-img{aspect-ratio:4/3}
-  .steps{grid-template-columns:1fr}
+  .steps,.steps.steps-4{grid-template-columns:1fr}
   .step{padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px 1fr;column-gap:12px}
   .step-num{margin:2px 0 0;grid-row:1 / span 2}
   .bts-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 calc(var(--pad) * -1);padding:0 var(--pad)}
@@ -348,4 +367,10 @@ html body .vc-sw input:checked + .vc-track:before{background:var(--black)}
   .hero-video{display:none}
   .logos-track{animation:none}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+
+@media(max-width:400px){
+  .brand-sub{display:none}
+  .hdr-left{gap:12px}
+  .menu-toggle{padding:8px 10px}
 }
