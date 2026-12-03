@@ -488,7 +488,7 @@
         })
         .catch(function () {
           submitBtn.disabled = false;
-          submitBtn.innerHTML = 'Skicka förfrågan <span aria-hidden="true">→</span>';
+          submitBtn.innerHTML = 'Skicka förfrågan <span aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></span>';
           setError(steps[2], 'Något gick fel. Försök igen eller mejla visoriumstudio@gmail.com.');
         });
     });
