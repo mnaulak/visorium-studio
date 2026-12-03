@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Säkerhet: begränsar var resurser får laddas/anslutas. Typsnitt är självhostade (inga anrop till Google
+     innan samtycke); Calendly laddas först vid klick på en boknings-knapp, se script.js -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https:; media-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline' https://assets.calendly.com; script-src 'self' 'unsafe-inline' https://assets.calendly.com; frame-src https://calendly.com https://*.calendly.com; connect-src 'self' https://formspree.io https://formsubmit.co https://calendly.com https://*.calendly.com; form-action 'self'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<!-- Bakgrundens stillbild hämtas direkt så den syns från första sekunden -->
+<link rel="preload" as="image" href="bilder/bakgrund/reel-poster.jpg" />
+<meta name="theme-color" content="#101010" />
+<title>Privat fotografering – porträtt, familj &amp; bröllop | Visorium Studio</title>
+<meta name="description" content="Foto- och filmproduktion i Stockholm &amp; Gävleborg: reklamfilm, företagsfilm, event och porträtt för företag – porträtt, familj och bröllop för privat." />
+<link rel="stylesheet" href="fonts.css" />
+<link rel="stylesheet" href="studio.css?v=1" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<!-- ===== SEO: canonical, Open Graph, Twitter & strukturerad data ===== -->
+<link rel="canonical" href="https://visoriumstudio.se/" />
+<meta name="robots" content="noindex,nofollow" />
+<meta property="og:site_name" content="Visorium Studio" />
+<meta property="og:locale" content="sv_SE" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://visoriumstudio.se/" />
+<meta property="og:title" content="Visorium Studio – Foto &amp; film för företag och privat | Stockholm &amp; Gävleborg" />
+<meta property="og:description" content="Foto- och filmproduktion i Stockholm &amp; Gävleborg: reklamfilm, företagsfilm, event och porträtt för företag – porträtt, familj och bröllop för privat." />
+<meta property="og:image" content="https://visoriumstudio.se/bilder/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Visorium Studio – foto och film för företag och privat i Stockholm och Gävleborg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Visorium Studio – Foto &amp; film för företag och privat | Stockholm &amp; Gävleborg" />
+<meta name="twitter:description" content="Foto- och filmproduktion i Stockholm &amp; Gävleborg: reklamfilm, företagsfilm, event och porträtt för företag – porträtt, familj och bröllop för privat." />
+<meta name="twitter:image" content="https://visoriumstudio.se/bilder/og-image.jpg" />
+</head>
+<body data-studio>
+<a class="skip-link" href="#main">Hoppa till innehållet</a>
+<header class="site-header" id="header">
+  <div class="wrap hdr">
+    <a href="ny.html" class="brand" aria-label="Visorium Studio – till startsidan"><svg viewBox="0 0 80 64" aria-hidden="true"><polygon points="0,0 34,64 42,48 14,0"/><polygon points="80,0 46,64 38,48 66,0"/></svg><span>Visorium Studio</span></a>
+    <nav class="nav" id="nav" aria-label="Huvudmeny">
+      <a href="#galleri" data-nav="portfolio">Galleri</a>
+      <a href="#tjanster" data-nav="tjanster">Tjänster</a>
+      <a href="#fragor" data-nav="faq">Frågor</a>
+      <a href="ny.html" class="nav-muted">Företag</a>
+      <a href="#kontakt" data-nav="kontakt" class="btn hdr-cta">Boka fotografering <span class="arrow" aria-hidden="true">↗</span></a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Öppna meny" aria-expanded="false" aria-controls="nav"><span class="mt-open">Meny</span><span class="mt-close">Stäng</span></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" data-section="top" aria-label="Privat fotografering">
+    <div class="hero-media hero-poster" style="background-image:url(bilder/galleri/dscf1098.jpg)" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="wrap">
+        <p class="label">Foto &amp; film för privatpersoner</p>
+        <h1>Ögonblick värda att minnas.</h1>
+        <p class="lede">Porträtt, familj, bröllop och event – personligt, avslappnat och med känsla.</p>
+        <div class="hero-actions">
+          <a href="#kontakt" data-nav="kontakt" class="btn btn-light">Boka fotografering <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="#galleri" data-nav="portfolio" class="textlink">Se galleriet <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="tjanster" data-section="tjanster">
+    <div class="wrap">
+      <div class="sec-head rule reveal"><div><p class="label"><b>01</b>Det vi erbjuder</p><h2>Fotografering för livets fina stunder.</h2><p class="sec-sub">Du behöver inte vara van framför kameran – vi guidar dig hela vägen.</p></div></div>
+      <ul class="svc">
+        <li class="svc-row reveal">
+          <span class="svc-num">01</span>
+          <h3>Porträtt</h3>
+          <p>För CV, LinkedIn och sociala medier.</p>
+          <div class="svc-img"><img src="bilder/galleri/dscf6374.jpg" alt="Porträtt i kvällsljus" loading="lazy" decoding="async" /></div>
+        </li>
+        <li class="svc-row reveal">
+          <span class="svc-num">02</span>
+          <h3>Familj, gravid &amp; nyfödd</h3>
+          <p>Varma, äkta bilder – hemma eller ute i naturen.</p>
+          <div class="svc-img"><img src="bilder/galleri/dscf6236.jpg" alt="Två personer tillsammans i solen" loading="lazy" decoding="async" /></div>
+        </li>
+        <li class="svc-row reveal">
+          <span class="svc-num">03</span>
+          <h3>Bröllop &amp; event</h3>
+          <p>Diskret på plats – hela dagen, i bild och film.</p>
+          <div class="svc-img"><img src="bilder/galleri/dscf1032.jpg" alt="Brudpar tillsammans" loading="lazy" decoding="async" /></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="galleri" data-section="portfolio" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rule reveal"><div><p class="label"><b>02</b>Galleri</p><h2>Ett urval av våra bilder.</h2></div></div>
+      <div class="port-filters" role="group" aria-label="Filtrera bilder">
+        <button class="port-filter active" data-filter="alla">Alla</button>
+        <button class="port-filter" data-filter="brollop">Bröllop</button>
+        <button class="port-filter" data-filter="portratt">Porträtt</button>
+        <button class="port-filter" data-filter="natur">Natur</button>
+        <button class="port-filter" data-filter="miljo">Miljö</button>
+        <button class="port-filter" data-filter="vardagsliv">Vardagsliv</button>
+      </div>
+      <div class="port-grid gallery">
+        <figure class="work" data-cat="brollop" data-type="foto">
+          <img src="bilder/galleri/01.jpg" alt="Vid altaret" loading="lazy" />
+          <figcaption class="work-cap"><span class="work-tag">Bröllop</span><span class="work-title">Vid altaret</span></figcaption>
+        </figure>
+
+        <figure class="work" data-cat="brollop" data-type="foto">
+          <img src="bilder/galleri/blomma.jpg" alt="Innan vigseln" loading="lazy" />
+          <figcaption class="work-cap"><span class="work-tag">Bröllop</span><span class="work-title">Innan vigseln</span></figcaption>
+        </figure>
+
+        <figure class="work" data-cat="brollop" data-type="foto">
+          <img src="bilder/galleri/dscf0541.jpg" alt="Inne i kyrkan" loading="lazy" />
+          <figcaption class="work-cap"><span class="work-tag">Bröllop</span><span class="work-title">Inne i kyrkan</span></figcaption>
+        </figure>
+
+        <figure class="work" data-cat="brollop" data-type="foto">
+          <img src="bilder/galleri/dscf0805.jpg" alt="På väg ut ur kyrkan" loading="lazy" />
+          <figcaption class="work-cap"><span class="work-tag">Bröllop</span><span class="work-title">På väg ut ur kyrkan</span></figcaption>
+        </figure>
+
+        <figure class="work" data-cat="brollop" data-type="foto">
+          <img src="bilder/galleri/dscf1032.jpg" alt="Bara vi två" loading="lazy" />
+          <figcaption class="work-cap"><span class="work-tag">Bröllop</span><span class="work-title">Bara vi två</span></figcaption>
+        </figure>
+
+        <figure class="work" data-cat="brollop" data-type="foto">
+          <img src="bilder/galleri/dscf1098.jpg" alt="En promenad tillsammans" loading="lazy" />
+          <figcaption class="work-cap"><span class="work-tag">Bröllop</span><span class="work-title">En promenad tillsammans</span></figcaption>
+        </figure>
+
+        <figure class="work" data-cat="natur" data-type="foto">
+          <img src="bilder/galleri/dscf5838-2.jpg" alt="På stigen i dimman" loading="lazy" />
+          <figcaption class="work-cap"><span class="work-tag">Natur</span><span class="work-title">På stigen i dimman</span></figcaption>
+        </figure>
+
+        <figure class="work" data-cat="natur" data-type="foto">
+          <img src="bilder/galleri/dscf5840.jpg" alt="En promenad i skogen" loading="lazy" />
+          <figcaption class="work-cap"><span class="work-tag">Natur</span><span class="work-title">En promenad i skogen</span></figcaption>
+        </figure>
+
+        <figure class="work" data-cat="portratt" data-type="foto">
+          <img src="bilder/galleri/dscf5940.jpg" alt="Framför trästugan" loading="lazy" />
+          <figcaption class="work-cap"><span class="work-tag">Porträtt</span><span class="work-title">Framför trästugan</span></figcaption>
+        </figure>
+
+        <figure class="work" data-cat="portratt" data-type="foto">
+          <img src="bilder/galleri/dscf5942.jpg" alt="Ett leende" loading="lazy" />
+          <figcaption class="work-cap"><span class="work-tag">Porträtt</span><span class="work-title">Ett leende</span></figcaption>
+        </figure>
+
+        <figure class="work" data-cat="vardagsliv" data-type="foto">
+          <img src="bilder/galleri/dscf5979.jpg" alt="Vid stugorna" loading="lazy" />
+          <figcaption class="work-cap"><span class="work-tag">Vardagsliv</span><span class="work-title">Vid stugorna</span></figcaption>
+        </figure>
+
+        <figure class="work" data-cat="vardagsliv" data-type="foto">
+          <img src="bilder/galleri/dscf6002.jpg" alt="Vid stugan" loading="lazy" />
+          <figcaption class="work-cap"><span class="work-tag">Vardagsliv</span><span class="work-title">Vid stugan</span></figcaption>
+        </figure>
+
+        <figure class="work" data-cat="natur" data-type="foto">
+          <img src="bilder/galleri/dscf6011.jpg" alt="Sol mellan husen" loading="lazy" />
+          <figcaption class="work-cap"><span class="work-tag">Natur</span><span class="work-title">Sol mellan husen</span></figcaption>
+        </figure>
+
+        <figure class="work" data-cat="vardagsliv" data-type="foto">
+          <img src="bilder/galleri/dscf6052.jpg" alt="Paus på bänken" loading="lazy" />
+          <figcaption class="work-cap"><span class="work-tag">Vardagsliv</span><span class="work-title">Paus på bänken</span></figcaption>
+        </figure>
+
+        <figure class="work" data-cat="vardagsliv" data-type="foto">
+          <img src="bilder/galleri/dscf6099.jpg" alt="Sida vid sida" loading="lazy" />
+          <figcaption class="work-cap"><span class="work-tag">Vardagsliv</span><span class="work-title">Sida vid sida</span></figcaption>
+        </figure>
+
+        <figure class="work" data-cat="natur" data-type="foto">
+          <img src="bilder/galleri/dscf6172.jpg" alt="Solljus i skogen" loading="lazy" />
+          <figcaption class="work-cap"><span class="work-tag">Natur</span><span class="work-title">Solljus i skogen</span></figcaption>
+        </figure>
+
+        <figure class="work" data-cat="portratt" data-type="foto">
+          <img src="bilder/galleri/dscf6236.jpg" alt="Tillsammans i solen" loading="lazy" />
+          <figcaption class="work-cap"><span class="work-tag">Porträtt</span><span class="work-title">Tillsammans i solen</span></figcaption>
+        </figure>
+
+        <figure class="work" data-cat="portratt" data-type="foto">
+          <img src="bilder/galleri/dscf6243.jpg" alt="Två i folkdräkt" loading="lazy" />
+          <figcaption class="work-cap"><span class="work-tag">Porträtt</span><span class="work-title">Två i folkdräkt</span></figcaption>
+        </figure>
+
+        <figure class="work" data-cat="vardagsliv" data-type="foto">
+          <img src="bilder/galleri/dscf6255.jpg" alt="Äter ute i det gröna" loading="lazy" />
+          <figcaption class="work-cap"><span class="work-tag">Vardagsliv</span><span class="work-title">Äter ute i det gröna</span></figcaption>
+        </figure>
+
+        <figure class="work" data-cat="vardagsliv" data-type="foto">
+          <img src="bilder/galleri/dscf6273.jpg" alt="Skratt vid bordet" loading="lazy" />
+          <figcaption class="work-cap"><span class="work-tag">Vardagsliv</span><span class="work-title">Skratt vid bordet</span></figcaption>
+        </figure>
+
+        <figure class="work" data-cat="miljo" data-type="foto">
+          <img src="bilder/galleri/dscf6320.jpg" alt="Kväll vid stugan" loading="lazy" />
+          <figcaption class="work-cap"><span class="work-tag">Miljö</span><span class="work-title">Kväll vid stugan</span></figcaption>
+        </figure>
+
+        <figure class="work" data-cat="portratt" data-type="foto">
+          <img src="bilder/galleri/dscf6374.jpg" alt="I kvällsljuset" loading="lazy" />
+          <figcaption class="work-cap"><span class="work-tag">Porträtt</span><span class="work-title">I kvällsljuset</span></figcaption>
+        </figure>
+
+        <figure class="work" data-cat="miljo" data-type="foto">
+          <img src="bilder/galleri/lia03.jpg" alt="Vid stugväggen" loading="lazy" />
+          <figcaption class="work-cap"><span class="work-tag">Miljö</span><span class="work-title">Vid stugväggen</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" data-section="process" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><p class="label"><b>03</b>Så går det till</p><h2>Enkelt från bokning till färdiga bilder.</h2></div></div>
+      <ol class="steps" style="grid-template-columns:repeat(4,1fr)">
+        <li class="step reveal"><span class="step-num">01</span><h3>Boka tid</h3><p>Hör av dig så bokar vi en tid.</p></li>
+        <li class="step reveal"><span class="step-num">02</span><h3>Vi planerar ihop</h3><p>Vi pratar plats, stil och önskemål.</p></li>
+        <li class="step reveal"><span class="step-num">03</span><h3>Fotografering</h3><p>Avslappnat – vi guidar dig.</p></li>
+        <li class="step reveal"><span class="step-num">04</span><h3>Färdiga bilder</h3><p>Redigerade bilder i ett privat galleri.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="fragor" data-section="faq" style="padding-top:0">
+    <div class="wrap faq-wrap">
+      <div class="reveal"><p class="label"><b>04</b>Frågor</p><h2>Bra att veta inför fotograferingen.</h2></div>
+      <div class="reveal">
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Jag är ovan framför kameran – är det lugnt?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><p>Absolut – det är de flesta. Vi guidar dig hela vägen.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Var sker fotograferingen?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><p>I Stockholm och Gävleborg – hemma, i naturen eller på en plats som betyder något för dig.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Hur många bilder får jag och när?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><p>Det beror på fotograferingen. Bilderna kommer i ett privat galleri, oftast inom 5–7 arbetsdagar.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Kan vi vara flera personer på bilderna?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><p>Ja! Par, familj och barn – berätta bara hur många ni är.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Hur betalar jag och kan jag boka av?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><p>Mot faktura. Behöver du boka om går det bra – hör av dig i god tid.</p></div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== KONTAKT ===== -->
+  <section class="sec on-dark contact" id="kontakt" data-section="kontakt">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <p class="label"><b>05</b>Boka tid</p>
+        <h2>Boka din fotografering.</h2>
+        <p class="sub">Fyll i formuläret så hör vi av oss med tider. Du kan också boka, mejla eller ringa.</p>
+        <div class="contact-lines">
+          <a href="#" class="book-btn" target="_blank" rel="noopener"><span>Boka ett möte</span><small>KALENDER</small></a>
+          <a href="mailto:visoriumstudio@gmail.com"><span>visoriumstudio@gmail.com</span><small>E-POST</small></a>
+          <a href="tel:+46730882315"><span>073-088 23 15</span><small>TELEFON</small></a>
+          <span><span>Stockholm &amp; Gävleborg</span><small>BAS</small></span>
+        </div>
+      </div>
+      <div class="reveal">
+        <form class="quote" novalidate>
+        <div class="quote-progress" aria-hidden="true">
+          <span class="qp-step active" data-step="1">1</span>
+          <span class="qp-line"></span>
+          <span class="qp-step" data-step="2">2</span>
+          <span class="qp-line"></span>
+          <span class="qp-step" data-step="3">3</span>
+        </div>
+
+        <fieldset class="quote-step active" data-step="1">
+          <legend>Vad vill du boka?</legend>
+          <p class="quote-help">Välj en eller flera – och ange ungefärlig budget.</p>
+          <div class="chip-grid" role="group" aria-label="Typ av fotografering">
+            <label class="chip"><input type="checkbox" name="typ" value="Porträtt / personligt varumärke" /> Porträtt</label>
+            <label class="chip"><input type="checkbox" name="typ" value="Familjefotografering" /> Familj &amp; barn</label>
+            <label class="chip"><input type="checkbox" name="typ" value="Gravid / nyfödd" /> Gravid / nyfödd</label>
+            <label class="chip"><input type="checkbox" name="typ" value="Bröllop" /> Bröllop</label>
+            <label class="chip"><input type="checkbox" name="typ" value="Event (dop, kalas, examen)" /> Event</label>
+            <label class="chip"><input type="checkbox" name="typ" value="Annat" /> Annat</label>
+          </div>
+          <label class="field">
+            <span>Budgetram *</span>
+            <select name="budget">
+              <option value="">Välj budget</option>
+              <option>2 500 – 4 000 kr</option>
+              <option>4 000 – 10 000 kr</option>
+              <option>10 000 kr + (bröllop &amp; event, timbaserat)</option>
+              <option>Osäker / vill ha råd</option>
+            </select>
+          </label>
+          <p class="error" data-error role="alert" aria-live="assertive"></p>
+          <div class="quote-nav">
+            <span></span>
+            <button type="button" class="btn btn-accent" data-next>Nästa <span aria-hidden="true">→</span></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="quote-step" data-step="2">
+          <legend>Berätta lite mer</legend>
+          <label class="field">
+            <span>Beskriv vad du önskar</span>
+            <textarea name="beskrivning" rows="4" placeholder="T.ex. familjefoto utomhus i september, vi är två vuxna och två barn..."></textarea>
+          </label>
+          <div class="two-col">
+            <label class="field"><span>Önskad tidpunkt</span><input type="date" name="tidpunkt" /></label>
+            <label class="field"><span>Ort / plats</span><input type="text" name="plats" placeholder="Stad" /></label>
+          </div>
+          <div class="quote-nav">
+            <button type="button" class="btn btn-ghost" data-prev><span aria-hidden="true">←</span> Tillbaka</button>
+            <button type="button" class="btn btn-accent" data-next>Nästa <span aria-hidden="true">→</span></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="quote-step" data-step="3">
+          <legend>Dina kontaktuppgifter</legend>
+          <!-- Dolt fält så att den delade script.js fungerar (privatkunder anger inget företag) -->
+          <input type="hidden" name="foretag" value="" />
+          <div class="two-col">
+            <label class="field"><span>För- och efternamn *</span><input type="text" name="namn" required placeholder="T.ex. Anna Andersson" /></label>
+            <label class="field"><span>Telefon *</span><input type="tel" name="telefon" /></label>
+          </div>
+          <label class="field"><span>E-post *</span><input type="email" name="epost" required maxlength="120" /></label>
+          <!-- Honeypot: dolt för människor, bots fyller i det → vi avbryter tyst -->
+          <div class="hp-field" aria-hidden="true"><label>Lämna tomt<input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label></div>
+          <label class="consent"><input type="checkbox" name="samtycke" required /> <span>Jag godkänner att Visorium Studio behandlar mina uppgifter för att besvara förfrågan, enligt <a href="integritetspolicy.html" target="_blank" rel="noopener">integritetspolicyn</a>. *</span></label>
+          <p class="error" data-error role="alert" aria-live="assertive"></p>
+          <div class="quote-nav">
+            <button type="button" class="btn btn-ghost" data-prev><span aria-hidden="true">←</span> Tillbaka</button>
+            <button type="submit" class="btn btn-accent">Skicka förfrågan <span aria-hidden="true">→</span></button>
+          </div>
+        </fieldset>
+
+        <div class="quote-done" data-done hidden>
+          <div class="done-check" aria-hidden="true">✓</div>
+          <h3>Tack! Vi har tagit emot din förfrågan.</h3>
+          <p>Vill du komma igång snabbare? Boka ett kort möte direkt.</p>
+          <a href="#" class="btn btn-accent book-btn" target="_blank" rel="noopener">Boka möte direkt →</a>
+          <p class="quote-help">Vi återkommer inom 24 timmar på vardagar. Hör du inget? Mejla <a href="mailto:visoriumstudio@gmail.com">visoriumstudio@gmail.com</a>.</p>
+        </div>
+      </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <span class="foot-brand">Visorium Studio AB — Stockholm &amp; Gävleborg</span>
+    <nav aria-label="Sidfot">
+      <a href="reklamfilmer.html">Filmer</a>
+      <a href="kundresa.html">Kundresa</a>
+      <a href="ny.html">Företag</a>
+      <a href="integritetspolicy.html">Integritetspolicy</a>
+      <a href="#" data-cookie-settings>Cookie-inställningar</a>
+    </nav>
+    <span>© <span id="year">2026</span> · Org.nr 559589-8825 · <a href="tel:+46730882315">073-088 23 15</a></span>
+  </div>
+</footer>
+
+<!-- ===== Bekräftelse efter bokat möte (Calendly) ===== -->
+<div class="booked-overlay" id="bookedOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bookedTitle">
+  <div class="booked-card">
+    <button class="booked-close" id="bookedClose" type="button" aria-label="Stäng">&times;</button>
+    <div class="done-check" aria-hidden="true">✓</div>
+    <h3 id="bookedTitle">Tack! Ditt möte är bokat.</h3>
+    <p>En bekräftelse med tid och länk till mötet skickas till din e-post, tillsammans med en kalenderinbjudan, inom 24 timmar. Vi ser fram emot att höra mer om ditt projekt.</p>
+    <p class="booked-help">Vill du boka om, avboka eller har någon fråga innan mötet når du oss på <a href="mailto:visoriumstudio@gmail.com">visoriumstudio@gmail.com</a>.</p>
+    <button class="btn btn-accent" id="bookedDone" type="button">Stäng</button>
+  </div>
+</div>
+
+<!-- ===== Lightbox (delad) ===== -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Bildvisning">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Stäng">&times;</button>
+  <figure class="lightbox-inner">
+    <img id="lightboxImg" src="" alt="" />
+    <video id="lightboxVid" controls playsinline preload="metadata" style="display:none"></video>
+    <figcaption id="lightboxCap"></figcaption>
+  </figure>
+</div>
+
+<script src="script.js?v=4"></script>
+<script src="experience.js?v=13"></script>
+<script src="consent.js?v=3"></script>
+</body>
+</html>

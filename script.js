@@ -211,7 +211,10 @@
   var toTop = document.getElementById('toTop');
   function onScroll() {
     var y = window.scrollY;
-    if (header) header.classList.toggle('scrolled', y > 20);
+    // Ny design (data-studio): headern är transparent över showreelen och
+    // blir ljus först när man scrollat förbi större delen av heron.
+    var lim = document.body.hasAttribute('data-studio') && document.querySelector('.hero') ? window.innerHeight * 0.82 : 20;
+    if (header) header.classList.toggle('scrolled', y > lim);
     if (toTop) toTop.classList.toggle('show', y > 600);
   }
   window.addEventListener('scroll', onScroll, { passive: true });

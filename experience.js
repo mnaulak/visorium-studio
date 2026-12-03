@@ -41,7 +41,7 @@
    *    Kortet lutar mot pekaren; en radial ljusglans följer med.
    * ---------------------------------------------------------------- */
   (function tiltCards() {
-    if (reduced || !finePointer) return;
+    if (reduced || !finePointer || document.body.hasAttribute('data-studio')) return;
     var MAX_TILT = 4; // grader – följsamt 3D-djup utan att kännas svajigt
 
     function attach(el) {
@@ -121,6 +121,7 @@
    *     även mobil (iOS/Android spelar ljudlösa inline-videor automatiskt).
    * ---------------------------------------------------------------- */
   (function siteBackground() {
+    if (document.body.hasAttribute('data-studio')) return; // ny design: showreel i heron i stället
     if (document.querySelector('.site-bgfx')) return;
     var conn = navigator.connection;
     // Egen, lätt video (faststart = börjar spela direkt): 1,1 MB / 0,2 MB på mobil.

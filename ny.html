@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Säkerhet: begränsar var resurser får laddas/anslutas. Typsnitt är självhostade (inga anrop till Google
+     innan samtycke); Calendly laddas först vid klick på en boknings-knapp, se script.js -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https:; media-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline' https://assets.calendly.com; script-src 'self' 'unsafe-inline' https://assets.calendly.com; frame-src https://calendly.com https://*.calendly.com; connect-src 'self' https://formspree.io https://formsubmit.co https://calendly.com https://*.calendly.com; form-action 'self'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<!-- Bakgrundens stillbild hämtas direkt så den syns från första sekunden -->
+<link rel="preload" as="image" href="bilder/bakgrund/reel-poster.jpg" />
+<meta name="theme-color" content="#101010" />
+<title>Visorium Studio – Film och foto för företag | Stockholm &amp; Gävleborg</title>
+<meta name="description" content="Foto- och filmproduktion i Stockholm &amp; Gävleborg: reklamfilm, företagsfilm, event och porträtt för företag – porträtt, familj och bröllop för privat." />
+<link rel="stylesheet" href="fonts.css" />
+<link rel="stylesheet" href="studio.css?v=1" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<!-- ===== SEO: canonical, Open Graph, Twitter & strukturerad data ===== -->
+<link rel="canonical" href="https://visoriumstudio.se/" />
+<meta name="robots" content="noindex,nofollow" />
+<meta property="og:site_name" content="Visorium Studio" />
+<meta property="og:locale" content="sv_SE" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://visoriumstudio.se/" />
+<meta property="og:title" content="Visorium Studio – Foto &amp; film för företag och privat | Stockholm &amp; Gävleborg" />
+<meta property="og:description" content="Foto- och filmproduktion i Stockholm &amp; Gävleborg: reklamfilm, företagsfilm, event och porträtt för företag – porträtt, familj och bröllop för privat." />
+<meta property="og:image" content="https://visoriumstudio.se/bilder/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Visorium Studio – foto och film för företag och privat i Stockholm och Gävleborg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Visorium Studio – Foto &amp; film för företag och privat | Stockholm &amp; Gävleborg" />
+<meta name="twitter:description" content="Foto- och filmproduktion i Stockholm &amp; Gävleborg: reklamfilm, företagsfilm, event och porträtt för företag – porträtt, familj och bröllop för privat." />
+<meta name="twitter:image" content="https://visoriumstudio.se/bilder/og-image.jpg" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "Organization",
+    "ProfessionalService"
+   ],
+   "@id": "https://visoriumstudio.se/#organization",
+   "name": "Visorium Studio",
+   "legalName": "Visorium Studio AB",
+   "url": "https://visoriumstudio.se/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://visoriumstudio.se/favicon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "image": "https://visoriumstudio.se/bilder/og-image.jpg",
+   "description": "Foto- och filmproduktion för företag och privatpersoner i Stockholm och Gävleborg – reklamfilm, företagsfilm, event, porträtt, familj och bröllop.",
+   "email": "visoriumstudio@gmail.com",
+   "telephone": "+46730882315",
+   "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "Organisationsnummer",
+    "value": "559589-8825"
+   },
+   "areaServed": [
+    {
+     "@type": "AdministrativeArea",
+     "name": "Stockholms län"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "Gävleborgs län"
+    },
+    {
+     "@type": "Country",
+     "name": "Sverige"
+    }
+   ],
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "email": "visoriumstudio@gmail.com",
+    "telephone": "+46730882315",
+    "availableLanguage": [
+     "sv"
+    ]
+   },
+   "knowsAbout": [
+    "Reklamfilm",
+    "Företagsfilm",
+    "Eventfotografering",
+    "Företagsporträtt",
+    "Produktfoto",
+    "Porträttfotografering",
+    "Familjefotografering",
+    "Bröllopsfotografering"
+   ],
+   "priceRange": "Offert",
+   "hasMap": "https://maps.google.com/?cid=5902517115916565241",
+   "sameAs": [
+    "https://maps.google.com/?cid=5902517115916565241"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://visoriumstudio.se/#website",
+   "url": "https://visoriumstudio.se/",
+   "name": "Visorium Studio",
+   "inLanguage": "sv-SE",
+   "publisher": {
+    "@id": "https://visoriumstudio.se/#organization"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://visoriumstudio.se/#webpage",
+   "url": "https://visoriumstudio.se/",
+   "name": "Visorium Studio – Foto & film för företag och privat | Stockholm & Gävleborg",
+   "description": "Foto- och filmproduktion i Stockholm & Gävleborg: reklamfilm, företagsfilm, event och porträtt för företag – porträtt, familj och bröllop för privat.",
+   "inLanguage": "sv-SE",
+   "isPartOf": {
+    "@id": "https://visoriumstudio.se/#website"
+   },
+   "about": {
+    "@id": "https://visoriumstudio.se/#organization"
+   },
+   "primaryImageOfPage": "https://visoriumstudio.se/bilder/og-image.jpg"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://visoriumstudio.se/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Vad gör ett produktionsbolag som Visorium Studio?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Foto och film för företag och föreningar: event, porträtt, bildbank, företagsfilm, intervjufilm och reklamfilm."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Fotar och filmar ni bara i Stockholm?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Vi utgår från Stockholm och Gävleborg – men kommer gärna till er stad."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kan ni fota och filma samtidigt?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Vi kan vara flera på plats, till exempel fotograf och filmare samtidigt."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hur snabbt får vi en offert?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Oftast inom 24 timmar på vardagar – skicka en förfrågan via formuläret."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hur lång tid tar en produktion?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Mindre uppdrag: oftast 5–7 arbetsdagar. Större: tidplan sätts tillsammans. Express finns."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Vad kostar det?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Det beror på omfattning, plats och leverans. Skicka en förfrågan så får ni en tydlig offert."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Jag är ovan framför kameran – är det lugnt?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Absolut – det är de flesta. Vi guidar dig hela vägen."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Var sker fotograferingen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "I Stockholm och Gävleborg – hemma, i naturen eller på en plats som betyder något för dig."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hur många bilder får jag och när?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Det beror på fotograferingen. Bilderna kommer i ett privat galleri, oftast inom 5–7 arbetsdagar."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kan vi vara flera personer på bilderna?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja! Par, familj och barn – berätta bara hur många ni är."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hur betalar jag och kan jag boka av?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Mot faktura. Behöver du boka om går det bra – hör av dig i god tid."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body data-studio>
+<a class="skip-link" href="#main">Hoppa till innehållet</a>
+<header class="site-header" id="header">
+  <div class="wrap hdr">
+    <a href="ny.html" class="brand" aria-label="Visorium Studio – till startsidan"><svg viewBox="0 0 80 64" aria-hidden="true"><polygon points="0,0 34,64 42,48 14,0"/><polygon points="80,0 46,64 38,48 66,0"/></svg><span>Visorium Studio</span></a>
+    <nav class="nav" id="nav" aria-label="Huvudmeny">
+      <a href="#arbeten" data-nav="portfolio">Arbeten</a>
+      <a href="#tjanster" data-nav="tjanster">Tjänster</a>
+      <a href="#om" data-nav="om">Om oss</a>
+      <a href="ny-privat.html" class="nav-muted">Privat</a>
+      <a href="#kontakt" data-nav="kontakt" class="btn hdr-cta">Starta ett projekt <span class="arrow" aria-hidden="true">↗</span></a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Öppna meny" aria-expanded="false" aria-controls="nav"><span class="mt-open">Meny</span><span class="mt-close">Stäng</span></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===== HERO / SHOWREEL ===== -->
+  <section class="hero" data-section="top" aria-label="Showreel">
+    <div class="hero-media hero-poster" style="background-image:url(bilder/bakgrund/reel-poster.jpg)" aria-hidden="true"></div>
+    <video class="hero-media hero-video" id="heroReel" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+    <div class="hero-content">
+      <div class="wrap">
+        <p class="label">Oberoende produktionsstudio — Stockholm &amp; Gävleborg</p>
+        <h1>Film som för ert företag framåt.</h1>
+        <p class="lede">Film och fotografi för företag som vill göra ett bestående intryck.</p>
+        <div class="hero-actions">
+          <a href="#kontakt" data-nav="kontakt" class="btn btn-light">Starta ett projekt <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="#arbeten" data-nav="portfolio" class="textlink">Se våra produktioner <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </div>
+    <span class="hero-meta" aria-hidden="true">Showreel 2026</span>
+  </section>
+
+  <!-- ===== TIDIGARE KUNDER ===== -->
+  <section class="clients sec-tight" aria-label="Tidigare kunder">
+    <div class="wrap clients-row">
+      <p class="label">Tidigare kunder</p>
+      <div class="logos" role="group" aria-label="Företag vi har jobbat med">
+        <ul class="logos-track">
+          <li class="logo-item"><img class="logo-vetnio" src="bilder/kunder/vetnio.png?v=2" alt="Vetnio" width="424" height="180" decoding="async" /></li>
+          <li class="logo-item"><img class="logo-ukc" src="bilder/kunder/uppsala-kampsportcenter.png?v=2" alt="Uppsala Kampsport &amp; Hälsocenter" width="356" height="200" decoding="async" /></li>
+          <li class="logo-item"><img class="logo-sln" src="bilder/kunder/streetlifting-nordic.png?v=2" alt="Streetlifting Nordic" width="220" height="220" decoding="async" /></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 01 ARBETEN ===== -->
+  <section class="sec" id="arbeten" data-section="portfolio">
+    <div class="wrap">
+      <div class="sec-head rule reveal">
+        <div><p class="label"><b>01</b>Arbeten</p><h2>Utvalda produktioner.</h2></div>
+        <a href="reklamfilmer.html" class="textlink">Alla filmer <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="port-grid cases">
+        <figure class="work case featured reveal" data-cat="film" data-video="bilder/film/streetlifting-nordic-2026.mp4">
+          <div class="case-media"><img src="bilder/streetlifting-poster.jpg" alt="Streetlifting Nordic Championship 2026 – eventfilm" loading="lazy" decoding="async" /><span class="case-play"><i aria-hidden="true">▶</i>Spela film</span></div>
+          <figcaption class="case-meta"><span class="work-title">Streetlifting Nordic Championship 2026</span><span class="work-tag">Eventproduktion · 2026</span></figcaption>
+        </figure>
+        <figure class="work case reveal" data-cat="film" data-video="bilder/film/vetnio-1.mp4">
+          <div class="case-media"><img src="bilder/vetnio-poster.jpg?v=2" alt="Vetnio – kundfilm med Creature Comforts" loading="lazy" decoding="async" /><span class="case-play"><i aria-hidden="true">▶</i>Spela film</span></div>
+          <figcaption class="case-meta"><span class="work-title">Vetnio — Creature Comforts</span><span class="work-tag">Kundcase · Intervjufilm</span></figcaption>
+        </figure>
+        <figure class="work case reveal" data-cat="film" data-video="bilder/film/vetnio-2.mp4">
+          <div class="case-media"><img src="bilder/vetnio-2-poster.jpg?v=2" alt="Vetnio – kundfilm med veterinär" loading="lazy" decoding="async" /><span class="case-play"><i aria-hidden="true">▶</i>Spela film</span></div>
+          <figcaption class="case-meta"><span class="work-title">Vetnio — Kliniken</span><span class="work-tag">Kundcase · Intervjufilm</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="bts-head reveal"><h3>Bakom kulisserna</h3><p>Event, intervjuer och inspelningar på plats.</p></div>
+      <div class="port-grid bts-row reveal">
+          <figure class="work" data-cat="bts"><img src="bilder/bts/event-gimbal.jpg" alt="Eventfilmning med gimbal" loading="lazy" decoding="async" /><figcaption><span class="work-title">Eventfilmning med gimbal</span></figcaption></figure>
+          <figure class="work" data-cat="bts"><img src="bilder/bts/intervju-ljus.jpg" alt="Intervju med ljussättning" loading="lazy" decoding="async" /><figcaption><span class="work-title">Intervju med ljussättning</span></figcaption></figure>
+          <figure class="work" data-cat="bts"><img src="bilder/bts/inspelning-london.jpg" alt="Inspelning på plats i London" loading="lazy" decoding="async" /><figcaption><span class="work-title">Inspelning på plats i London</span></figcaption></figure>
+          <figure class="work" data-cat="bts"><img src="bilder/bts/event-streetlifting.jpg" alt="Eventfilmning – Streetlifting Nordic" loading="lazy" decoding="async" /><figcaption><span class="work-title">Eventfilmning – Streetlifting Nordic</span></figcaption></figure>
+          <figure class="work" data-cat="bts"><img src="bilder/bts/intervju-kamera.jpg" alt="Bakom kameran under en intervju" loading="lazy" decoding="async" /><figcaption><span class="work-title">Bakom kameran under en intervju</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 02 TJÄNSTER ===== -->
+  <section class="sec" id="tjanster" data-section="tjanster" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rule reveal">
+        <div><p class="label"><b>02</b>Tjänster</p><h2>Från idé till färdig produktion.</h2></div>
+      </div>
+      <ul class="svc">
+        <li class="svc-row reveal">
+          <span class="svc-num">01</span>
+          <h3>Filmproduktion</h3>
+          <p>Företagsfilm, reklamfilm och intervjufilm.</p>
+          <div class="svc-img"><img src="bilder/vetnio-poster.jpg?v=2" alt="Intervjufilm för Vetnio" loading="lazy" decoding="async" /></div>
+        </li>
+        <li class="svc-row reveal">
+          <span class="svc-num">02</span>
+          <h3>Eventproduktion</h3>
+          <p>Film och foto från konferenser, tävlingar och lanseringar.</p>
+          <div class="svc-img"><img src="bilder/streetlifting-poster.jpg" alt="Eventfilm från Streetlifting Nordic" loading="lazy" decoding="async" /></div>
+        </li>
+        <li class="svc-row reveal">
+          <span class="svc-num">03</span>
+          <h3>Kommersiell fotografering</h3>
+          <p>Porträtt, verksamhetsbilder och produktfoto.</p>
+          <div class="svc-img"><img src="bilder/bts/intervju-ljus.jpg" alt="Inspelning med ljussättning" loading="lazy" decoding="async" /></div>
+        </li>
+        <li class="svc-row reveal">
+          <span class="svc-num">04</span>
+          <h3>Digitalt innehåll</h3>
+          <p>Korta format för sociala kanaler och annonser.</p>
+          <div class="svc-img"><img src="bilder/bts/inspelning-london.jpg" alt="Inspelning på plats i London" loading="lazy" decoding="async" /></div>
+        </li>
+      </ul>
+      <div class="svc-foot reveal">
+        <p>Inga standardpaket – varje uppdrag offereras efter behov.</p>
+        <a href="#kontakt" data-nav="kontakt" class="btn btn-solid">Begär offert <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 OM OSS ===== -->
+  <section class="sec" id="om" data-section="om" style="padding-top:0">
+    <div class="wrap">
+      <div class="rule reveal"><p class="label"><b>03</b>Om oss</p></div>
+      <div class="about">
+        <div class="about-img reveal"><img src="bilder/bts/event-streetlifting.jpg" alt="Visorium Studio filmar på plats under Streetlifting Nordic" loading="lazy" decoding="async" /></div>
+        <div class="reveal">
+          <h2>En liten studio. Fullt ansvar.</h2>
+          <p class="body">Visorium Studio är en oberoende produktionsstudio i Stockholm och Gävleborg. Vi tar hand om allt från idé till färdig film – med en kontakt hela vägen.</p>
+          <ul class="facts">
+            <li><span>Erfarenhet</span><span>10+ år bakom kameran</span></li>
+            <li><span>Bas</span><span>Stockholm &amp; Gävleborg</span></li>
+            <li><span>Team</span><span>Foto och film i samma team</span></li>
+            <li><span>Bolag</span><span>Visorium Studio AB</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 04 PROCESS ===== -->
+  <section class="sec" data-section="process" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><p class="label"><b>04</b>Arbetsprocess</p><h2>Från första möte till leverans.</h2></div></div>
+      <ol class="steps">
+        <li class="step reveal"><span class="step-num">01</span><h3>Idé &amp; brief</h3><p>Syfte, målgrupp och användning.</p></li>
+        <li class="step reveal"><span class="step-num">02</span><h3>Planering</h3><p>Innehåll, bildstil och tidplan.</p></li>
+        <li class="step reveal"><span class="step-num">03</span><h3>Produktion</h3><p>Foto och film på plats.</p></li>
+        <li class="step reveal"><span class="step-num">04</span><h3>Redigering</h3><p>Klippning och anpassning per kanal.</p></li>
+        <li class="step reveal"><span class="step-num">05</span><h3>Leverans</h3><p>I tid och i rätt format.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 05 FRÅGOR ===== -->
+  <section class="sec" data-section="faq" style="padding-top:0">
+    <div class="wrap faq-wrap">
+      <div class="reveal"><p class="label"><b>05</b>Frågor</p><h2>Bra att veta.</h2></div>
+      <div class="reveal">
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Vad gör ett produktionsbolag som Visorium Studio?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><p>Foto och film för företag och föreningar: event, porträtt, bildbank, företagsfilm, intervjufilm och reklamfilm.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Fotar och filmar ni bara i Stockholm?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><p>Vi utgår från Stockholm och Gävleborg – men kommer gärna till er stad.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Kan ni fota och filma samtidigt?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><p>Ja. Vi kan vara flera på plats, till exempel fotograf och filmare samtidigt.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Hur snabbt får vi en offert?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><p>Oftast inom 24 timmar på vardagar – skicka en förfrågan via formuläret.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Hur lång tid tar en produktion?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><p>Mindre uppdrag: oftast 5–7 arbetsdagar. Större: tidplan sätts tillsammans. Express finns.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Vad kostar det?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><p>Det beror på omfattning, plats och leverans. Skicka en förfrågan så får ni en tydlig offert.</p></div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== KONTAKT ===== -->
+  <section class="sec on-dark contact" id="kontakt" data-section="kontakt">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <p class="label"><b>06</b>Kontakt</p>
+        <h2>Har ni något på gång?</h2>
+        <p class="sub">Berätta om projektet – vi svarar med upplägg och offert inom 24 timmar på vardagar.</p>
+        <div class="contact-lines">
+          <a href="#" class="book-btn" target="_blank" rel="noopener"><span>Boka ett möte</span><small>KALENDER</small></a>
+          <a href="mailto:visoriumstudio@gmail.com"><span>visoriumstudio@gmail.com</span><small>E-POST</small></a>
+          <a href="tel:+46730882315"><span>073-088 23 15</span><small>TELEFON</small></a>
+          <span><span>Stockholm &amp; Gävleborg</span><small>BAS</small></span>
+        </div>
+      </div>
+      <div class="reveal">
+        <form class="quote" novalidate>
+        <div class="quote-progress" aria-hidden="true">
+          <span class="qp-step active" data-step="1">1</span>
+          <span class="qp-line"></span>
+          <span class="qp-step" data-step="2">2</span>
+          <span class="qp-line"></span>
+          <span class="qp-step" data-step="3">3</span>
+        </div>
+
+        <fieldset class="quote-step active" data-step="1">
+          <legend>Vad behöver ni hjälp med?</legend>
+          <p class="quote-help">Välj en eller flera – och ange ungefärlig budget.</p>
+          <div class="chip-grid" role="group" aria-label="Typ av uppdrag">
+            <label class="chip"><input type="checkbox" name="typ" value="Fotoproduktion" /> Fotoproduktion</label>
+            <label class="chip"><input type="checkbox" name="typ" value="Filmproduktion" /> Filmproduktion</label>
+            <label class="chip"><input type="checkbox" name="typ" value="Foto + film i kombination" /> Foto + film i kombination</label>
+            <label class="chip"><input type="checkbox" name="typ" value="Event / konferens" /> Event / konferens</label>
+            <label class="chip"><input type="checkbox" name="typ" value="Företagsfilm / kommunikationsfilm" /> Företagsfilm</label>
+            <label class="chip"><input type="checkbox" name="typ" value="Företagsporträtt" /> Företagsporträtt</label>
+            <label class="chip"><input type="checkbox" name="typ" value="Produktfoto" /> Produktfoto</label>
+            <label class="chip"><input type="checkbox" name="typ" value="Annat" /> Annat</label>
+          </div>
+          <label class="field">
+            <span>Budgetram *</span>
+            <select name="budget">
+              <option value="">Välj budget</option>
+              <option>6 000 – 9 000 kr</option>
+              <option>9 000 – 13 500 kr</option>
+              <option>13 500 – 25 000 kr</option>
+              <option>Osäker / vill ha råd</option>
+            </select>
+          </label>
+          <p class="error" data-error role="alert" aria-live="assertive"></p>
+          <div class="quote-nav">
+            <span></span>
+            <button type="button" class="btn btn-accent" data-next>Nästa <span aria-hidden="true">→</span></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="quote-step" data-step="2">
+          <legend>Berätta lite mer</legend>
+          <label class="field">
+            <span>Beskriv uppdraget</span>
+            <textarea name="beskrivning" rows="4" placeholder="T.ex. event den 14 sep i Stockholm, behöver foton + en kort reel för LinkedIn..."></textarea>
+          </label>
+          <div class="two-col">
+            <label class="field"><span>Önskad tidpunkt</span><input type="date" name="tidpunkt" /></label>
+            <label class="field"><span>Ort / plats</span><input type="text" name="plats" placeholder="Stad" /></label>
+          </div>
+          <div class="quote-nav">
+            <button type="button" class="btn btn-ghost" data-prev><span aria-hidden="true">←</span> Tillbaka</button>
+            <button type="button" class="btn btn-accent" data-next>Nästa <span aria-hidden="true">→</span></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="quote-step" data-step="3">
+          <legend>Era kontaktuppgifter</legend>
+          <div class="two-col">
+            <label class="field"><span>För- och efternamn *</span><input type="text" name="namn" required placeholder="T.ex. Anna Andersson" /></label>
+            <label class="field"><span>Företag</span><input type="text" name="foretag" /></label>
+          </div>
+          <div class="two-col">
+            <label class="field"><span>E-post *</span><input type="email" name="epost" required maxlength="120" /></label>
+            <label class="field"><span>Telefon *</span><input type="tel" name="telefon" maxlength="40" /></label>
+          </div>
+          <!-- Honeypot: dolt för människor, bots fyller i det → vi avbryter tyst -->
+          <div class="hp-field" aria-hidden="true"><label>Lämna tomt<input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label></div>
+          <label class="consent"><input type="checkbox" name="samtycke" required /> <span>Jag godkänner att Visorium Studio behandlar mina uppgifter för att besvara förfrågan, enligt <a href="integritetspolicy.html" target="_blank" rel="noopener">integritetspolicyn</a>. *</span></label>
+          <p class="error" data-error role="alert" aria-live="assertive"></p>
+          <div class="quote-nav">
+            <button type="button" class="btn btn-ghost" data-prev><span aria-hidden="true">←</span> Tillbaka</button>
+            <button type="submit" class="btn btn-accent">Skicka förfrågan <span aria-hidden="true">→</span></button>
+          </div>
+        </fieldset>
+
+        <div class="quote-done" data-done hidden>
+          <div class="done-check" aria-hidden="true">✓</div>
+          <h3>Tack! Vi har tagit emot din förfrågan.</h3>
+          <p>Vill du komma igång snabbare? Boka ett kort möte direkt.</p>
+          <a href="#" class="btn btn-accent book-btn" target="_blank" rel="noopener">Boka möte direkt →</a>
+          <p class="quote-help">Vi återkommer inom 24 timmar på vardagar. Hör du inget? Mejla <a href="mailto:visoriumstudio@gmail.com">visoriumstudio@gmail.com</a>.</p>
+        </div>
+      </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <span class="foot-brand">Visorium Studio AB — Stockholm &amp; Gävleborg</span>
+    <nav aria-label="Sidfot">
+      <a href="reklamfilmer.html">Filmer</a>
+      <a href="kundresa.html">Kundresa</a>
+      <a href="ny-privat.html">Privat</a>
+      <a href="integritetspolicy.html">Integritetspolicy</a>
+      <a href="#" data-cookie-settings>Cookie-inställningar</a>
+    </nav>
+    <span>© <span id="year">2026</span> · Org.nr 559589-8825 · <a href="tel:+46730882315">073-088 23 15</a></span>
+  </div>
+</footer>
+
+<!-- ===== Bekräftelse efter bokat möte (Calendly) ===== -->
+<div class="booked-overlay" id="bookedOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bookedTitle">
+  <div class="booked-card">
+    <button class="booked-close" id="bookedClose" type="button" aria-label="Stäng">&times;</button>
+    <div class="done-check" aria-hidden="true">✓</div>
+    <h3 id="bookedTitle">Tack! Ditt möte är bokat.</h3>
+    <p>En bekräftelse med tid och länk till mötet skickas till din e-post, tillsammans med en kalenderinbjudan, inom 24 timmar. Vi ser fram emot att höra mer om ditt projekt.</p>
+    <p class="booked-help">Vill du boka om, avboka eller har någon fråga innan mötet når du oss på <a href="mailto:visoriumstudio@gmail.com">visoriumstudio@gmail.com</a>.</p>
+    <button class="btn btn-accent" id="bookedDone" type="button">Stäng</button>
+  </div>
+</div>
+
+<!-- ===== Lightbox (delad) ===== -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Bildvisning">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Stäng">&times;</button>
+  <figure class="lightbox-inner">
+    <img id="lightboxImg" src="" alt="" />
+    <video id="lightboxVid" controls playsinline preload="metadata" style="display:none"></video>
+    <figcaption id="lightboxCap"></figcaption>
+  </figure>
+</div>
+
+<script>
+/* Showreel i heron: lätt version på mobil, ingen video vid reducerad rörelse/spardata */
+(function () {
+  var v = document.getElementById('heroReel'); if (!v) return;
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var c = navigator.connection;
+  if ((mq && mq.matches) || (c && c.saveData)) return;
+  var small = window.matchMedia && window.matchMedia('(max-width: 760px)').matches;
+  v.src = small ? 'bilder/bakgrund/reel-480.mp4' : 'bilder/bakgrund/reel-720.mp4';
+  v.addEventListener('playing', function () { v.classList.add('is-on'); });
+  var p = v.play(); if (p && p.catch) p.catch(function () {});
+  ['touchstart', 'pointerdown', 'scroll'].forEach(function (ev) {
+    window.addEventListener(ev, function () { if (v.paused) { var q = v.play(); if (q && q.catch) q.catch(function () {}); } }, { once: true, passive: true });
+  });
+})();
+</script>
+<script src="script.js?v=4"></script>
+<script src="experience.js?v=13"></script>
+<script src="consent.js?v=3"></script>
+</body>
+</html>
