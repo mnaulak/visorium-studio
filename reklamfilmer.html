@@ -7,52 +7,7 @@
 <title>Filmer – Streetlifting Nordic & Vetnio | Visorium Studio</title>
 <meta name="description" content="Se filmer som Visorium Studio har producerat – eventfilm från Streetlifting Nordic Championship 2026 och två reklamfilmer åt Vetnio." />
 <link rel="stylesheet" href="fonts.css" />
-<style>
-  /* Ljust "Pärlglas"-tema – matchar startsidan (visorium-studio) */
-  :root{
-    --bg:#F3ECDF; --bg2:#F6F0E7; --text:#1D2736; --muted:#4A566A;
-    --accent:#2D8EFF; --border:rgba(20,30,45,.12);
-  }
-  *{box-sizing:border-box}
-  body{
-    margin:0; background:linear-gradient(180deg,var(--bg2),var(--bg)); color:var(--text);
-    min-height:100vh;
-    font-family:"Space Grotesk","Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  .top{
-    display:flex; align-items:center; justify-content:space-between; gap:16px;
-    max-width:1000px; margin:0 auto; padding:20px clamp(16px,4vw,28px);
-  }
-  .brand{font-weight:700; letter-spacing:.02em; font-size:1.05rem; color:var(--text)}
-  .brand span{color:var(--accent)}
-  .back{
-    color:var(--muted); text-decoration:none; font-size:.92rem;
-    border:1px solid var(--border); padding:.5em 1em; border-radius:999px; transition:.2s;
-    background:rgba(255,255,255,.55);
-  }
-  .back:hover{color:var(--text); border-color:var(--accent); background:rgba(255,255,255,.85)}
-  .wrap{max-width:1000px; margin:0 auto; padding:8px clamp(16px,4vw,28px) 64px}
-  header.intro{max-width:640px; margin:14px 0 30px}
-  .eyebrow{
-    display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.2em;
-    text-transform:uppercase; color:var(--accent); margin:0 0 12px;
-  }
-  h1{font-size:clamp(1.9rem,5vw,3rem); line-height:1.05; margin:0 0 12px; letter-spacing:-.02em}
-  .lead{color:var(--muted); font-size:1.02rem; line-height:1.6; margin:0}
-  .film{margin:0 0 44px; scroll-margin-top:20px}
-  .film h2{font-size:1.25rem; margin:0 0 4px}
-  .film p{color:var(--muted); font-size:.92rem; margin:0 0 14px; max-width:70ch; line-height:1.5}
-  .player{
-    position:relative; width:100%; aspect-ratio:16/9; background:#000;
-    border-radius:16px; overflow:hidden; border:1px solid var(--border);
-    box-shadow:0 24px 60px -30px rgba(20,28,44,.45);
-  }
-  .player video{width:100%; height:100%; display:block; background:#000}
-  .hint{color:var(--muted); font-size:.82rem; margin:10px 2px 0}
-  .foot{color:var(--muted); font-size:.85rem; border-top:1px solid var(--border); padding-top:22px; margin-top:8px}
-  .foot a{color:var(--accent)}
-</style>
+<link rel="stylesheet" href="studio.css?v=6" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png" />
@@ -249,22 +204,34 @@
 }
 </script>
 </head>
-<body>
-  <div class="top">
-    <div class="brand">Visorium <span>Studio</span></div>
-    <a class="back" href="index.html">&larr; Tillbaka till startsidan</a>
+<body data-studio>
+<a class="skip-link" href="#main">Hoppa till innehållet</a>
+<header class="site-header solid" id="header">
+  <div class="wrap hdr">
+    <div class="hdr-left">
+      <a href="./" class="brand" aria-label="Visorium Studio – till startsidan"><svg viewBox="0 0 80 64" aria-hidden="true"><defs><linearGradient id="vL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A9BFF"/><stop offset="1" stop-color="#0088FC"/></linearGradient><linearGradient id="vR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B4F93"/><stop offset="1" stop-color="#0A4584"/></linearGradient></defs><polygon points="0,0 34,64 42,48 14,0" fill="url(#vL)"/><polygon points="80,0 46,64 38,48 66,0" fill="url(#vR)"/></svg><span class="brand-word">isorium</span><span class="brand-sub">Studio</span></a>
+      <nav class="seg" aria-label="Välj Företag eller Privat"><a href="./">Företag</a><a href="privat.html">Privat</a></nav>
+    </div>
+    <nav class="nav" id="nav" aria-label="Huvudmeny">
+      <a href="./#arbeten">Arbeten</a>
+      <a href="./#tjanster">Tjänster</a>
+      <a href="./#om">Om oss</a>
+      <a href="./#kontakt" class="btn hdr-cta">Starta ett projekt <span class="arrow" aria-hidden="true">↗</span></a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Öppna meny" aria-expanded="false" aria-controls="nav"><span class="mt-open">Meny</span><span class="mt-close">Stäng</span></button>
   </div>
-
+</header>
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="label">Filmer</p>
+      <h1>Våra filmer.</h1>
+      <p class="lede">Event- och kundfilm från våra produktioner. Tryck play – pausa, spola eller se i helskärm.</p>
+    </div>
+  </section>
   <div class="wrap">
-    <header class="intro">
-      <p class="eyebrow">Filmer</p>
-      <h1>Våra filmer</h1>
-      <p class="lead">Tryck play – pausa, spola eller se i helskärm.</p>
-    </header>
-
-    <section class="film" id="film3">
-      <h2>Streetlifting Nordic Championship 2026</h2>
-      <p>Eventfilm – tävling, publik och prisutdelning på 90 sekunder.</p>
+    <section class="film reveal" id="film3">
+      <div class="film-meta"><h2>Streetlifting Nordic Championship 2026</h2><p>Eventfilm – tävling, publik och prisutdelning på 90 sekunder.</p></div>
       <div class="player">
         <video controls playsinline preload="metadata" poster="bilder/streetlifting-poster.jpg">
           <source src="bilder/film/streetlifting-nordic-2026.mp4" type="video/mp4" />
@@ -272,21 +239,17 @@
         </video>
       </div>
     </section>
-
-    <section class="film" id="film1">
-      <h2>Vetnio — Reklamfilm</h2>
-      <p>Varumärkesfilm åt Vetnio – foto, klippning och ljud i en färdig produktion för webb och sociala kanaler.</p>
+    <section class="film reveal" id="film1">
+      <div class="film-meta"><h2>Vetnio — Reklamfilm</h2><p>Varumärkesfilm åt Vetnio – foto, klippning och ljud i en färdig produktion för webb och sociala kanaler.</p></div>
       <div class="player">
         <video controls playsinline preload="metadata" poster="bilder/vetnio-poster.jpg?v=2">
           <source src="bilder/film/vetnio-1.mp4" type="video/mp4" />
           Din webbläsare kan inte spela upp videon.
         </video>
       </div>
-          </section>
-
-    <section class="film" id="film2">
-      <h2>Vetnio — Reklamfilm 2</h2>
-      <p>Uppföljaren med skarpare produktfokus och nya miljöer – formatanpassad för annonser och sociala flöden.</p>
+    </section>
+    <section class="film reveal" id="film2">
+      <div class="film-meta"><h2>Vetnio — Reklamfilm 2</h2><p>Uppföljaren med skarpare produktfokus och nya miljöer – formatanpassad för annonser och sociala flöden.</p></div>
       <div class="player">
         <video controls playsinline preload="metadata" poster="bilder/vetnio-2-poster.jpg?v=2">
           <source src="bilder/film/vetnio-2.mp4" type="video/mp4" />
@@ -294,9 +257,23 @@
         </video>
       </div>
     </section>
-
-    <p class="foot">Vill du se mer av vad vi gör? <a href="index.html">Tillbaka till Visorium Studio</a></p>
   </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <span class="foot-brand">Visorium Studio AB — Stockholm &amp; Gävleborg</span>
+    <nav aria-label="Sidfot">
+      <a href="reklamfilmer.html">Filmer</a>
+      <a href="kundresa.html">Kundresa</a>
+      <a href="privat.html">Privat</a>
+      <a href="integritetspolicy.html">Integritetspolicy</a>
+      <a href="#" data-cookie-settings>Cookie-inställningar</a>
+    </nav>
+    <span>© <span id="year">2026</span> · Org.nr 559589-8825 · <a href="tel:+46730882315">073-088 23 15</a></span>
+  </div>
+</footer>
+<script src="script.js?v=5"></script>
 <script src="consent.js?v=3"></script>
 </body>
 </html>

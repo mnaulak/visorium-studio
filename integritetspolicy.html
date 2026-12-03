@@ -7,24 +7,9 @@
 <meta name="description" content="Så behandlar Visorium Studio dina personuppgifter enligt GDPR – vilka uppgifter vi samlar in, varför, hur länge vi sparar dem och dina rättigheter." />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; form-action 'self'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<meta name="theme-color" content="#1b2740" />
+<meta name="theme-color" content="#101010" />
 <link rel="stylesheet" href="fonts.css" />
-<link rel="stylesheet" href="styles.css?v=3" />
-<link rel="stylesheet" href="aura.css?v=27" />
-<link rel="stylesheet" href="experience.css?v=20" />
-<style>
-  .legal-wrap{max-width:820px;margin:0 auto;padding:130px 24px 90px}
-  .legal-back{display:inline-flex;align-items:center;gap:.5em;margin-bottom:28px}
-  .legal h1{font-size:clamp(2rem,4vw,2.8rem);margin:0 0 10px}
-  .legal .updated{color:var(--muted-2);font-size:.9rem;margin:0 0 40px}
-  .legal h2{font-size:1.3rem;margin:38px 0 12px;color:#1D2736}
-  .legal p,.legal li{color:var(--muted);font-size:1rem;line-height:1.7}
-  .legal ul{padding-left:20px;display:grid;gap:8px;margin:0 0 8px}
-  .legal a{color:var(--accent);font-weight:600}
-  .legal .card{padding:22px 24px;margin:0 0 12px}
-  .legal .card p{margin:0}
-  .legal-foot{margin-top:52px;padding-top:24px;border-top:1px solid var(--border);color:var(--muted-2);font-size:.9rem}
-</style>
+<link rel="stylesheet" href="studio.css?v=6" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png" />
@@ -163,24 +148,26 @@
 }
 </script>
 </head>
-<body>
-
-<header class="site-header scrolled" id="header">
-  <div class="container header-inner">
-    <a href="index.html" class="brand" aria-label="Visorium Studio – till startsidan">
-      <svg class="brand-mark" viewBox="0 0 80 64" aria-hidden="true">
-        <polygon points="0,0 34,64 42,48 14,0" fill="var(--accent)"></polygon>
-        <polygon points="80,0 46,64 38,48 66,0" fill="var(--accent)"></polygon>
-      </svg>
-      <span class="brand-word">isorium<span class="brand-sub">STUDIO</span></span>
-    </a>
-    <a href="index.html" class="btn btn-accent">← Till startsidan</a>
+<body data-studio>
+<a class="skip-link" href="#main">Hoppa till innehållet</a>
+<header class="site-header solid" id="header">
+  <div class="wrap hdr">
+    <div class="hdr-left">
+      <a href="./" class="brand" aria-label="Visorium Studio – till startsidan"><svg viewBox="0 0 80 64" aria-hidden="true"><defs><linearGradient id="vL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A9BFF"/><stop offset="1" stop-color="#0088FC"/></linearGradient><linearGradient id="vR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B4F93"/><stop offset="1" stop-color="#0A4584"/></linearGradient></defs><polygon points="0,0 34,64 42,48 14,0" fill="url(#vL)"/><polygon points="80,0 46,64 38,48 66,0" fill="url(#vR)"/></svg><span class="brand-word">isorium</span><span class="brand-sub">Studio</span></a>
+      <nav class="seg" aria-label="Välj Företag eller Privat"><a href="./">Företag</a><a href="privat.html">Privat</a></nav>
+    </div>
+    <nav class="nav" id="nav" aria-label="Huvudmeny">
+      <a href="./#arbeten">Arbeten</a>
+      <a href="./#tjanster">Tjänster</a>
+      <a href="./#om">Om oss</a>
+      <a href="./#kontakt" class="btn hdr-cta">Starta ett projekt <span class="arrow" aria-hidden="true">↗</span></a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Öppna meny" aria-expanded="false" aria-controls="nav"><span class="mt-open">Meny</span><span class="mt-close">Stäng</span></button>
   </div>
 </header>
-
-<main id="main" class="legal">
-  <div class="legal-wrap">
-    <a href="index.html" class="legal-back card-link">← Tillbaka till startsidan</a>
+<main id="main">
+  <section class="page-head legal" style="padding-bottom:clamp(64px,8vw,120px)">
+    <div class="wrap legal-wrap">
 
     <h1>Integritetspolicy</h1>
     <p class="updated">Senast uppdaterad: 2026-11-25</p>
@@ -231,7 +218,7 @@
     <p>Vi säljer aldrig dina uppgifter vidare.</p>
 
     <h2>6. Cookies</h2>
-    <p>Vi använder endast nödvändiga cookies som standard. Inbäddat innehåll (t.ex. bokningswidget) laddas först efter ditt samtycke. Du kan när som helst ändra dina val via <a href="index.html" data-cookie-settings>Cookie-inställningar</a> i sidfoten.</p>
+    <p>Vi använder endast nödvändiga cookies som standard. Inbäddat innehåll (t.ex. bokningswidget) laddas först efter ditt samtycke. Du kan när som helst ändra dina val via <a href="./" data-cookie-settings>Cookie-inställningar</a> i sidfoten.</p>
 
     <h2>7. Dina rättigheter enligt GDPR</h2>
     <ul>
@@ -247,10 +234,25 @@
     <div class="legal-foot">
       <p>© <span id="year"></span> Visorium Studio AB. Denna policy kan uppdateras – ändringar publiceras på denna sida.</p>
     </div>
-  </div>
+  
+    </div>
+  </section>
 </main>
 
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <span class="foot-brand">Visorium Studio AB — Stockholm &amp; Gävleborg</span>
+    <nav aria-label="Sidfot">
+      <a href="reklamfilmer.html">Filmer</a>
+      <a href="kundresa.html">Kundresa</a>
+      <a href="privat.html">Privat</a>
+      <a href="integritetspolicy.html">Integritetspolicy</a>
+      <a href="#" data-cookie-settings>Cookie-inställningar</a>
+    </nav>
+    <span>© <span id="year">2026</span> · Org.nr 559589-8825 · <a href="tel:+46730882315">073-088 23 15</a></span>
+  </div>
+</footer>
+<script src="script.js?v=5"></script>
 <script src="consent.js?v=3"></script>
 </body>
 </html>

@@ -177,7 +177,7 @@
   function scrollToSection(key) {
     if (!key || key === 'top') { window.scrollTo({ top: 0, behavior: SCROLL_BEHAVIOR }); return; }
     var view = currentView();
-    var target = $('[data-section="' + key + '"]', view);
+    var target = $('[data-section="' + key + '"]', view) || document.getElementById(key);
     if (!target) { window.scrollTo({ top: 0, behavior: SCROLL_BEHAVIOR }); return; }
     // Landa så att sektionens rubrik hamnar strax under menyn (inte en
     // halv skärm tom yta). Utan rubrik: sektionens överkant.

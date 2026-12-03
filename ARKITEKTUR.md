@@ -76,3 +76,17 @@ inget att hantera i koden.
 - 2026-12-02: Alla filmer ligger nu i `bilder/film/` (egen domän, rätt MIME-typ, faststart).
   GitHub Release-länkar fungerade inte på mobil (servas som `application/octet-stream`
   + `Content-Disposition: attachment` via omdirigering). Originalen finns kvar i Release `vidoes`.
+
+## Ny design "Cinematic minimalism" (2026-12-03) – gäller nu
+- All styling i `studio.css` (designsystem: #101010 / #F1EFE9 / #898989 / #242424,
+  Helvetica Neue m. Inter-fallback, rektangulära knappar, inga skuggor/gradienter).
+  `styles.css`, `aura.css`, `experience.css`, `network.*` är borttagna.
+- `index.html` = Företag (B2B): showreel-hero (`bilder/bakgrund/reel-*.mp4`), kunder,
+  produktioner, tjänster, om oss, process, FAQ, kontakt. `privat.html` = Privat.
+  Växeln "Företag | Privat" i sidhuvudet länkar mellan sidorna. Gamla `?mode=privat`
+  omdirigeras till privat.html; `ny.html`/`ny-privat.html` är omdirigeringar.
+- Logotyp: V-märke med gradienter (#1A9BFF→#0088FC / #0B4F93→#0A4584),
+  "isorium" #0B1C3D, "STUDIO" #188EFB. Sidhuvudet alltid benvitt.
+- `<body data-studio>` stänger av spiralbakgrund och 3D-tilt i experience.js.
+- FAQPage-JSON-LD: index.html = Företag-frågorna, privat.html = Privat-frågorna
+  (måste matcha synlig text).
