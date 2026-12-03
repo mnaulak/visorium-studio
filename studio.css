@@ -80,6 +80,8 @@ button{font:inherit}
 .hdr-left{display:flex;align-items:center;gap:clamp(16px,2.6vw,36px)}
 .brand{display:inline-flex;align-items:center;gap:0;text-decoration:none;color:var(--brand-blue);white-space:nowrap}
 .brand svg{width:30px;height:34px;flex:0 0 auto;margin-right:1px}
+/* "isorium" och "STUDIO" på samma baslinje (som i varumärket) */
+.brand-text{display:inline-flex;align-items:baseline}
 .brand-word{font-family:"Space Grotesk",var(--font);font-weight:700;font-size:1.5rem;letter-spacing:.01em;line-height:1;color:#0B1C3D}
 .brand-sub{font-family:"Space Grotesk",var(--font);font-weight:600;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;margin-left:.5em;line-height:1;color:#188EFB}
 
