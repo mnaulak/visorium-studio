@@ -74,14 +74,14 @@ button{font:inherit}
 .site-header.scrolled,.site-header.solid{background:var(--white);color:var(--black);border-bottom-color:var(--line)}
 .site-header.is-hidden{transform:translateY(-100%)}
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
-/* Logotyp: stora V:et + "isorium STUDIO" i varumärkets blå (som tidigare sajt) */
+/* Logotyp i varumärkets färger: V (ljusblå/mörkblå), "isorium" marinblå, "STUDIO" ljusblå.
+   Sidhuvudet är alltid benvitt (.solid) så att färgerna alltid syns. */
 :root{--brand-blue:#2D8EFF}
 .hdr-left{display:flex;align-items:center;gap:clamp(16px,2.6vw,36px)}
 .brand{display:inline-flex;align-items:center;gap:0;text-decoration:none;color:var(--brand-blue);white-space:nowrap}
 .brand svg{width:30px;height:34px;flex:0 0 auto;margin-right:1px}
-.brand svg polygon{fill:var(--brand-blue)}
-.brand-word{font-family:"Space Grotesk",var(--font);font-weight:700;font-size:1.5rem;letter-spacing:.01em;line-height:1}
-.brand-sub{font-family:"Space Grotesk",var(--font);font-weight:600;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;margin-left:.5em;line-height:1}
+.brand-word{font-family:"Space Grotesk",var(--font);font-weight:700;font-size:1.5rem;letter-spacing:.01em;line-height:1;color:#0B1C3D}
+.brand-sub{font-family:"Space Grotesk",var(--font);font-weight:600;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;margin-left:.5em;line-height:1;color:#188EFB}
 
 /* Företag | Privat – tydlig växel direkt i sidhuvudet */
 .seg{display:inline-flex;border:1px solid currentColor;border-radius:2px;overflow:hidden;font-size:13px;letter-spacing:.02em}
@@ -332,15 +332,14 @@ html body .vc-sw input:checked + .vc-track:before{background:var(--black)}
   .seg{font-size:12px}
   .seg a{padding:8px 11px}
   .menu-toggle{display:inline-block}
-  .nav{position:fixed;inset:0;z-index:-1;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;
-    padding:96px var(--pad) 40px;background:var(--black);color:var(--white);
+  .nav{position:fixed;inset:64px 0 0 0;z-index:-1;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;
+    padding:40px var(--pad) 64px;background:var(--black);color:var(--white);
     opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s}
   .nav.open{opacity:1;visibility:visible}
   .nav a{font-size:clamp(34px,9vw,52px);opacity:1;letter-spacing:-.02em;padding:4px 0}
   .nav a.is-active{text-decoration:none}
   .nav .nav-muted{opacity:.5}
   .nav .hdr-cta{font-size:16px;margin-top:24px;padding:15px 22px;background:var(--white)!important;color:var(--black)!important;border-color:var(--white)!important}
-  .site-header:has(.nav.open){color:var(--white);background:transparent;border-bottom-color:transparent}
   .clients-row{grid-template-columns:1fr;gap:16px}
   .logo-item{height:64px;padding:0 30px}
   .logo-vetnio{height:36px}.logo-ukc{height:46px}.logo-sln{height:52px}
