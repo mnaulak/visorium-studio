@@ -145,7 +145,7 @@ button{font:inherit}
 .logos-track{display:flex;width:max-content;margin:0;padding:0;list-style:none;animation:logos-scroll var(--logos-dur,40s) linear infinite}
 .logo-item{flex:0 0 auto;display:flex;align-items:center;justify-content:center;height:84px;padding:0 52px}
 .logo-item img{display:block;width:auto;max-width:none}
-.logo-vetnio{height:46px}.logo-ukc{height:60px}.logo-sln{height:66px}
+.logo-vetnio{height:46px}.logo-ukc{height:60px}.logo-sln{height:66px}.logo-acts{height:58px}
 @keyframes logos-scroll{to{transform:translate3d(-50%,0,0)}}
 .logos.is-static{-webkit-mask-image:none;mask-image:none}
 .logos.is-static .logos-track{animation:none;width:auto;flex-wrap:wrap;justify-content:flex-start}
@@ -397,7 +397,7 @@ html body .vc-sw input:checked + .vc-track:before{background:var(--black)}
   .nav .hdr-cta{font-size:16px;margin-top:24px;padding:15px 22px;background:var(--white)!important;color:var(--black)!important;border-color:var(--white)!important}
   .clients-row{grid-template-columns:1fr;gap:16px}
   .logo-item{height:64px;padding:0 30px}
-  .logo-vetnio{height:36px}.logo-ukc{height:46px}.logo-sln{height:52px}
+  .logo-vetnio{height:36px}.logo-ukc{height:46px}.logo-sln{height:52px}.logo-acts{height:44px}
   .cases{grid-template-columns:1fr}
   .case-meta{flex-direction:column;gap:4px}
   .sec-head .textlink{justify-self:start}
